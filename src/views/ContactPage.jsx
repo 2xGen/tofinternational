@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import SubpageHero from '@/components/SubpageHero';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
@@ -21,9 +21,9 @@ const roles = [
 ];
 
 const interests = [
-  'Start — individual coach license',
-  'Grow — organisation license',
-  'Lead — strategic partner license',
+  'TOF Coach — individual coach license',
+  'TOF Club — organisation license',
+  'TOF Federation — strategic partner license',
   'Platform demo',
   'General question',
   'Partnership opportunity',
@@ -31,32 +31,45 @@ const interests = [
 
 const solutions = [
   {
-    title: 'Start — individual coaches',
+    title: 'TOF Coach — individual coaches',
     text: 'Access the TOF methodology and digital coaching tools through a personal license.',
-    price: 'From €7.50/month',
-    cta: 'Explore start',
-    href: '/licenses#start',
+    price: '$120/year',
+    cta: 'Get started',
+    href: '/coaches',
   },
   {
-    title: 'Grow — clubs & academies',
+    title: 'TOF Club — clubs & academies',
     text: 'Bring coaches and players together within one organisation environment.',
-    price: 'From €2,500/year',
-    cta: 'Explore grow',
-    href: '/licenses#grow',
+    price: 'Tailored to your organisation',
+    cta: 'Explore TOF Club',
+    href: '/clubs',
   },
   {
-    title: 'Lead — federations & strategic partners',
-    text: 'Develop a branded and localised TOF ecosystem for your organisation.',
+    title: 'TOF Federation — federations & strategic partners',
+    text: 'Build a branded, localised digital development ecosystem for your organisation.',
     price: 'Custom licensing',
-    cta: 'Explore lead',
-    href: '/licenses#lead',
+    cta: 'Explore TOF Federation',
+    href: '/federations',
   },
 ];
+
+const INTEREST_QUERY_MAP = {
+  start: 'TOF Coach — individual coach license',
+  grow: 'TOF Club — organisation license',
+  lead: 'TOF Federation — strategic partner license',
+};
 
 const ContactForm = () => {
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
+  const [defaultInterest, setDefaultInterest] = useState('');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const key = new URLSearchParams(window.location.search).get('interest');
+    if (key && INTEREST_QUERY_MAP[key]) setDefaultInterest(INTEREST_QUERY_MAP[key]);
+  }, []);
 
   const onSubmit = async (event) => {
     event.preventDefault();
@@ -160,12 +173,19 @@ const ContactForm = () => {
           ))}
         </div>
       </fieldset>
-      <fieldset>
+      <fieldset key={defaultInterest || 'interest'}>
         <legend className="mb-2 text-sm font-semibold text-tof-indigo">I&apos;m interested in... *</legend>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {interests.map((option) => (
             <label key={option} className="cursor-pointer">
-              <input type="radio" name="interest" value={option} required className="peer sr-only" />
+              <input
+                type="radio"
+                name="interest"
+                value={option}
+                required
+                defaultChecked={defaultInterest === option}
+                className="peer sr-only"
+              />
               <span className="flex min-h-11 items-center justify-center rounded-full border border-tof-indigo/15 bg-[#F7F7F8] px-3 py-2 text-center text-sm font-semibold text-tof-indigo transition peer-checked:border-tof-indigo peer-checked:bg-tof-indigo peer-checked:text-tof-yellow peer-focus-visible:ring-2 peer-focus-visible:ring-tof-yellow">
                 {option}
               </span>

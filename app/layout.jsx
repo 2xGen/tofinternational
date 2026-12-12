@@ -1,8 +1,8 @@
 import { Analytics } from '@vercel/analytics/next';
 import { Poppins } from 'next/font/google';
 import ConditionalNavbar from '@/components/ConditionalNavbar';
-import Footer from '@/components/Footer';
-import CookieConsent from '@/components/CookieConsent';
+import ConditionalFooter from '@/components/ConditionalFooter';
+import ConditionalCookieConsent from '@/components/ConditionalCookieConsent';
 import Providers from '@/components/Providers';
 import HtmlLang from '@/components/HtmlLang';
 import { Toaster } from '@/components/ui/toaster';
@@ -58,8 +58,8 @@ export default function RootLayout({ children }) {
           <HtmlLang />
           {!MAINTENANCE_MODE && <ConditionalNavbar />}
           <main className="flex-grow">{children}</main>
-          {!MAINTENANCE_MODE && <Footer />}
-          {!MAINTENANCE_MODE && <CookieConsent />}
+          {!MAINTENANCE_MODE && <ConditionalFooter />}
+          {!MAINTENANCE_MODE && <ConditionalCookieConsent />}
           {!MAINTENANCE_MODE && <Toaster />}
         </Providers>
         <Analytics />

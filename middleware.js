@@ -7,9 +7,17 @@ const ALLOWED = new Set([
   '/licences',
   '/licenses',
   '/platform',
+  '/coaching-videos',
   '/about',
   '/contact',
   '/methodology',
+  '/coaches',
+  '/clubs',
+  '/federations',
+  '/ambassadors/ruben-neyens',
+  '/commercial-roadmap-2027',
+  '/checkout/success',
+  '/checkout/cancel',
 ]);
 
 export function middleware(request) {

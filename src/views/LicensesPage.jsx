@@ -10,33 +10,21 @@ const heading =
 const yellowButton =
   'inline-flex items-center justify-center rounded-full bg-tof-yellow px-6 py-3 text-sm font-semibold text-tof-indigo transition hover:bg-tof-yellow/90 md:px-7 md:py-3.5 md:text-base';
 
-const startPrices = [
-  ['1 sport', '€7.50'],
-  ['2 sports', '€12.50'],
-  ['3 sports', '€15.00'],
-];
-
-const growPrices = [
-  ['0–30', '€2,500', '1 day'],
-  ['31–100', '€3,000', '2 days'],
-  ['101–250', '€5,000', '2.5 days'],
-  ['251–500', '€7,500', '4 days'],
-  ['501–1,000', '€12,500', '7 days'],
-  ['More than 1,000', '€20,000', 'On request'],
-];
-
 const comparison = [
   ['TOF methodology', '✓', '✓', '✓'],
   ['English-language app', '✓', '✓', '✓'],
-  ['Own language', '—', 'Add-on', '✓'],
-  ['Club management', '—', '✓', '✓'],
+  ['Coaching video library', '✓', '✓', '✓'],
+  ['Personal coaching account', '✓', '✓', '✓'],
+  ['Player development tools', '✓', '✓', '✓'],
+  ['Club / organisation dashboard', '—', '✓', '✓'],
   ['Trainer management', '—', '✓', '✓'],
-  ['Player management', '—', '✓', '✓'],
+  ['Player & group management', '—', '✓', '✓'],
   ['Organisation branding', '—', '✓', '✓'],
   ['Data exports', '—', '✓', '✓'],
   ['Implementation support', '—', '✓', '✓'],
+  ['Own language', '—', 'Add-on', '✓'],
   ['Key-trainer programme', '—', '—', '✓'],
-  ['Own dashboard', '—', '—', '✓'],
+  ['Dedicated / custom dashboard', '—', '—', '✓'],
   ['Own database', '—', '—', '✓'],
   ['Own video content', '—', 'Add-on', '✓'],
   ['Own content library', '—', 'Add-on', '✓'],
@@ -45,9 +33,9 @@ const comparison = [
 ];
 
 const licenseOptions = [
-  'Start — individual coach',
-  'Grow — organisation license',
-  'Lead — strategic partner',
+  'TOF Coach — individual coach',
+  'TOF Club — organisation license',
+  'TOF Federation — strategic partner',
   'Not sure yet',
 ];
 
@@ -193,25 +181,26 @@ const CheckList = ({ items, className = 'text-tof-indigo/80', onDark = false, co
 const planCards = [
   {
     id: 'start',
-    kicker: 'Start',
+    kicker: 'Coach',
     title: 'Individual coaches, trainers and teachers',
-    text: 'Personal account with the English-language app and the sports you coach.',
-    price: 'From €7.50/month',
+    text: 'Personal coaching licence with the TOF methodology, English-language app and development tools.',
+    price: '$120/year',
     items: [
-      'TOF methodology & branding',
-      'TOF app (English version)',
-      'Access to your selected sport(s)',
-      'Personal account',
+      'TOF methodology & Matrix',
+      'English-language TOF app',
+      'Coaching video library',
+      'Personal coaching account',
       'Continuous product updates',
     ],
-    cta: 'Start using TOF',
+    cta: 'Get started — $120/year',
+    href: '/coaches#pricing',
   },
   {
     id: 'grow',
-    kicker: 'Grow',
+    kicker: 'Club',
     title: 'Clubs, schools, academies and organisations',
     text: 'Shared digital environment with management, branding and implementation support.',
-    price: 'From €2,500/year',
+    price: 'Tailored to your organisation',
     items: [
       'Club, trainer & player management',
       'Organisation name & logo in the app',
@@ -219,11 +208,12 @@ const planCards = [
       'Player data exports',
       'Implementation support',
     ],
-    cta: 'Bring TOF to your organisation',
+    cta: 'Request a demo',
+    href: '/clubs#demo',
   },
   {
     id: 'lead',
-    kicker: 'Lead',
+    kicker: 'Federation',
     title: 'National federations and strategic partners',
     text: 'Fully branded, localised TOF ecosystem for national development programmes.',
     price: 'Custom licensing',
@@ -234,7 +224,8 @@ const planCards = [
       'Key-trainer programme',
       'Strategic partner consultation',
     ],
-    cta: 'Contact us about Lead',
+    cta: 'Discuss a partnership',
+    href: '/federations?partnership=true',
   },
 ];
 
@@ -245,7 +236,7 @@ const LicensesPage = () => {
 
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className={eyebrow}>Start • grow • lead</p>
+          <p className={eyebrow}>Coach • club • federation</p>
           <h1 className={`mt-4 ${heading}`}>One framework. Three ways to grow.</h1>
           <p className="mt-6 text-base leading-relaxed text-tof-indigo/80 md:text-lg md:leading-8">
             From individual coaches to national federations, TOF sports international offers scalable
@@ -291,7 +282,7 @@ const LicensesPage = () => {
                 <p className="mt-6 font-heading text-xl font-semibold text-tof-yellow">{plan.price}</p>
                 <CheckList compact onDark className="text-white/85" items={plan.items} />
                 <div className="mt-auto flex flex-col gap-3 pt-8">
-                  <a href="#request" className={`${yellowButton} h-12`}>
+                  <a href={plan.href} className={`${yellowButton} h-12`}>
                     {plan.cta}
                   </a>
                   <a
@@ -318,9 +309,9 @@ const LicensesPage = () => {
               <thead>
                 <tr className="border-b border-tof-indigo/20">
                   <th className="py-3 pr-4 font-semibold">Feature</th>
-                  <th className="px-3 py-3 text-center font-semibold">Start</th>
-                  <th className="px-3 py-3 text-center font-semibold">Grow</th>
-                  <th className="px-3 py-3 text-center font-semibold">Lead</th>
+                  <th className="px-3 py-3 text-center font-semibold">Coach</th>
+                  <th className="px-3 py-3 text-center font-semibold">Club</th>
+                  <th className="px-3 py-3 text-center font-semibold">Federation</th>
                 </tr>
               </thead>
               <tbody>
@@ -349,48 +340,32 @@ const LicensesPage = () => {
             id="details-start"
             className="scroll-mt-28 mx-auto mt-14 max-w-4xl bg-[#F3F3F5] px-6 py-10 sm:px-10 md:px-14 md:py-14"
           >
-            <p className={eyebrow}>Start — individual coach license</p>
+            <p className={eyebrow}>TOF Coach — individual coach license</p>
             <h3 className="mt-3 font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
               For individual coaches, trainers and teachers.
             </h3>
             <p className="mt-4 text-base leading-relaxed text-tof-indigo/80 md:text-lg">
-              Get started with TOF through a personal account, access to the English-language app and
-              the sports you coach.
+              Get started with TOF through a personal coaching licence — one coach, one annual
+              subscription, full access to the English-language app and development tools.
             </p>
-            <p className="mt-4 font-heading text-2xl font-semibold">Starting at €7.50/month</p>
+            <p className="mt-4 font-heading text-2xl font-semibold">$120/year</p>
+            <p className="mt-1 text-sm font-semibold text-tof-indigo/60">
+              Equivalent to $10/month, billed annually.
+            </p>
             <h4 className="mt-8 font-semibold text-tof-indigo">What&apos;s included</h4>
             <CheckList
               items={[
-                'TOF methodology & branding',
-                'TOF app (English version)',
-                'Access to your selected sport(s)',
-                'Personal account',
+                'TOF methodology and Matrix',
+                'English-language TOF app',
+                'Coaching video library',
+                'Interactive development objectives',
+                'Personal coaching account',
+                'Player development tools available to individual coaches',
                 'Continuous product updates',
               ]}
             />
-            <h4 className="mt-8 font-semibold text-tof-indigo">Monthly pricing</h4>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[20rem] text-left text-sm md:text-base">
-                <thead>
-                  <tr className="border-b border-tof-indigo/15">
-                    <th className="py-2 pr-4 font-semibold">Sports</th>
-                    <th className="py-2 text-right font-semibold">Monthly price</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {startPrices.map(([sports, price]) => (
-                    <tr key={sports} className="border-b border-tof-indigo/10">
-                      <td className="py-2 pr-4">{sports}</td>
-                      <td className="py-2 text-right">{price}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <h4 className="mt-8 font-semibold text-tof-indigo">Optional extras</h4>
-            <CheckList items={['TOF handbooks (English)', 'TOF player cards (English)']} />
-            <a href="#request" className={`${yellowButton} mt-8`}>
-              Start using TOF
+            <a href="/coaches#pricing" className={`${yellowButton} mt-8`}>
+              Get started — $120/year
             </a>
           </article>
 
@@ -398,7 +373,7 @@ const LicensesPage = () => {
             id="details-grow"
             className="scroll-mt-28 mx-auto mt-8 max-w-4xl bg-tof-yellow px-6 py-10 sm:px-10 md:px-14 md:py-14"
           >
-            <p className={eyebrow}>Grow — organisation license pack</p>
+            <p className={eyebrow}>TOF Club — organisation license pack</p>
             <h3 className="mt-3 font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
               For clubs, schools, academies and sport organisations.
             </h3>
@@ -406,7 +381,9 @@ const LicensesPage = () => {
               Bring your players and coaches together in one digital environment, with organisation
               management, branding and implementation support.
             </p>
-            <p className="mt-4 font-heading text-2xl font-semibold">Starting at €2,500/year</p>
+            <p className="mt-4 font-heading text-2xl font-semibold">
+              Tailored to your organisation
+            </p>
             <h4 className="mt-8 font-semibold text-tof-indigo">What&apos;s included</h4>
             <CheckList
               items={[
@@ -418,29 +395,6 @@ const LicensesPage = () => {
                 'Implementation support from TOF specialists',
               ]}
             />
-            <h4 className="mt-8 font-semibold text-tof-indigo">
-              Annual pricing, including implementation
-            </h4>
-            <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[28rem] text-left text-sm md:text-base">
-                <thead>
-                  <tr className="border-b border-tof-indigo/20">
-                    <th className="py-2 pr-4 font-semibold">Users</th>
-                    <th className="py-2 pr-4 text-right font-semibold">Price / year</th>
-                    <th className="py-2 text-right font-semibold">Implementation</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {growPrices.map(([users, price, days]) => (
-                    <tr key={users} className="border-b border-tof-indigo/10">
-                      <td className="py-2 pr-4">{users}</td>
-                      <td className="py-2 pr-4 text-right">{price}</td>
-                      <td className="py-2 text-right">{days}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
             <h4 className="mt-8 font-semibold text-tof-indigo">Available add-ons</h4>
             <CheckList
               items={[
@@ -452,10 +406,10 @@ const LicensesPage = () => {
               ]}
             />
             <a
-              href="#request"
+              href="/clubs#demo"
               className="mt-8 inline-flex items-center justify-center rounded-full bg-tof-indigo px-6 py-3 text-sm font-semibold text-tof-yellow transition hover:bg-tof-indigo/90 md:px-7 md:py-3.5 md:text-base"
             >
-              Bring TOF to your organisation
+              Request a demo
             </a>
           </article>
 
@@ -464,7 +418,7 @@ const LicensesPage = () => {
             className="scroll-mt-28 mx-auto mt-8 max-w-4xl bg-tof-indigo p-6 text-white md:p-10"
           >
             <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm">
-              Lead — strategic partner license
+              TOF Federation — strategic partner license
             </p>
             <h3 className="mt-3 font-heading text-2xl font-semibold text-white md:text-3xl">
               For national federations and strategic organisations.
@@ -585,7 +539,7 @@ const LicensesPage = () => {
                 'Additional languages',
               ]}
             />
-            <a href="#request" className={`${yellowButton} mt-8`}>
+            <a href="/federations?partnership=true" className={`${yellowButton} mt-8`}>
               Contact us about strategic licensing
             </a>
           </article>

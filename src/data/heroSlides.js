@@ -87,6 +87,9 @@ export const PAGE_HERO_BY_ROUTE = {
   '/methodology': HERO_SLIDES[3],
   '/platform': HERO_SLIDES[4],
   '/licenses': EXTRA_HERO_IMAGES.herkenbaar,
+  '/coaches': EXTRA_HERO_IMAGES.herkenbaar,
+  '/clubs': HERO_SLIDES[1],
+  '/federations': HERO_SLIDES[4],
   '/about': {
     src: 'https://iemgpccgdlwpsrsjuumo.supabase.co/storage/v1/object/public/TOF%20Sports/waarom%20tof%20500.jpg',
     alt: 'Youth players developing with TOF',

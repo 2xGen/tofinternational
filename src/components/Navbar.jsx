@@ -4,31 +4,32 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X, Instagram, Facebook } from 'lucide-react';
+import { START, GROW, LEAD } from '@/data/pricing';
 
-const homeLinks = [
+const links = [
+  { href: '/coaches', label: 'For Coaches' },
+  { href: '/clubs', label: 'For Clubs' },
+  { href: '/federations', label: 'For Federations' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/platform', label: 'Platform' },
-  { href: '/licenses', label: 'Licenses' },
+  { href: '/coaching-videos', label: 'Coaching Videos' },
   { href: '/about', label: 'About TOF' },
-  { href: '/contact', label: 'Contact' },
-];
-
-const pageLinks = [
-  { href: '/methodology', label: 'Methodology' },
-  { href: '/platform', label: 'Platform' },
-  { href: '/licenses', label: 'Licenses' },
-  { href: '/about', label: 'About TOF' },
-  { href: '/contact', label: 'Contact' },
 ];
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
-  const onLicenses = pathname.startsWith('/licenses') || pathname.startsWith('/licences');
-  const links = pathname === '/' ? homeLinks : pageLinks;
-  const cta = onLicenses
-    ? { href: '/contact', label: 'Get started' }
-    : { href: '/licenses', label: 'Explore licenses' };
+  const onCoaches = pathname.startsWith('/coaches');
+  const onClubs = pathname.startsWith('/clubs');
+  const onFederations = pathname.startsWith('/federations');
+  const onCoachingVideos = pathname.startsWith('/coaching-videos');
+  const cta = onFederations
+    ? { href: LEAD.partnershipHref, label: LEAD.ctaShort }
+    : onClubs
+      ? { href: GROW.demoHref, label: GROW.ctaShort }
+      : onCoaches || onCoachingVideos
+        ? { href: START.checkoutHref, label: START.ctaShort }
+        : { href: '/coaches', label: 'Get started' };
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
@@ -57,16 +58,15 @@ const Navbar = () => {
             />
           </a>
 
-          <nav className="hidden flex-1 justify-center lg:flex" aria-label="Main">
-            <div className="flex items-center gap-7">
-              <a href="/" className="text-sm font-medium text-white/80 transition-colors hover:text-white">
-                TOF sports
-              </a>
+          <nav className="hidden flex-1 justify-center xl:flex" aria-label="Main">
+            <div className="flex items-center gap-6">
               {links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-sm font-medium text-white/80 transition-colors hover:text-white"
+                  className={`text-sm font-medium transition-colors hover:text-white ${
+                    pathname.startsWith(link.href) ? 'text-white' : 'text-white/80'
+                  }`}
                 >
                   {link.label}
                 </a>
@@ -106,7 +106,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-white/80 transition-colors hover:text-white lg:hidden"
+              className="text-white/80 transition-colors hover:text-white xl:hidden"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMenuOpen}
             >
@@ -116,52 +116,41 @@ const Navbar = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="border-t border-white/10 bg-tof-indigo lg:hidden">
+          <div className="border-t border-white/10 bg-tof-indigo xl:hidden">
             <div className="px-4 py-4">
-              <a
-                href="/"
-                onClick={closeMobile}
-                className="block border-b border-white/10 py-3 text-base font-medium text-white"
-              >
-                TOF sports
-              </a>
-              {links.map((link) => (
+              <nav className="flex flex-col gap-1" aria-label="Mobile">
+                {links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMobile}
+                    className="rounded-lg px-3 py-3 text-base font-medium text-white/90 hover:bg-white/10"
+                  >
+                    {link.label}
+                  </a>
+                ))}
                 <a
-                  key={link.href}
-                  href={link.href}
+                  href="/licenses"
                   onClick={closeMobile}
-                  className="block border-b border-white/10 py-3 text-base font-medium text-white"
+                  className="rounded-lg px-3 py-3 text-base font-medium text-white/90 hover:bg-white/10"
                 >
-                  {link.label}
-                </a>
-              ))}
-              <a
-                href={cta.href}
-                onClick={closeMobile}
-                className="mt-4 block rounded-full bg-tof-yellow py-3.5 text-center text-base font-semibold text-tof-indigo hover:bg-tof-yellow/90"
-              >
-                {cta.label}
-              </a>
-              <div className="mt-4 flex items-center gap-4 border-t border-white/10 pt-4">
-                <a
-                  href="https://www.instagram.com/toftennis/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-tof-yellow"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-5 w-5" />
+                  Licenses
                 </a>
                 <a
-                  href="https://www.facebook.com/toftennis/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/80 hover:text-tof-yellow"
-                  aria-label="Facebook"
+                  href="/contact"
+                  onClick={closeMobile}
+                  className="rounded-lg px-3 py-3 text-base font-medium text-white/90 hover:bg-white/10"
                 >
-                  <Facebook className="h-5 w-5" />
+                  Contact
                 </a>
-              </div>
+                <a
+                  href={cta.href}
+                  onClick={closeMobile}
+                  className="mt-2 rounded-full bg-tof-yellow px-5 py-3 text-center text-sm font-semibold text-tof-indigo"
+                >
+                  {cta.label}
+                </a>
+              </nav>
             </div>
           </div>
         )}

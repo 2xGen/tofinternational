@@ -1,7 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
-import SubpageHero from '@/components/SubpageHero';
+import React, { useRef, useState } from 'react';
+import Image from 'next/image';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { START, GROW, LEAD } from '@/data/pricing';
+import { METHODOLOGY_SCREENSHOTS } from '@/data/methodologyScreenshots';
+import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -10,521 +14,505 @@ const body = 'text-base leading-relaxed text-tof-indigo/80 md:text-lg md:leading
 const yellowButton =
   'inline-flex items-center justify-center rounded-full bg-tof-yellow px-6 py-3 text-sm font-semibold text-tof-indigo transition hover:bg-tof-yellow/90 md:px-7 md:py-3.5 md:text-base';
 const outlineButton =
-  'inline-flex items-center justify-center rounded-full border-2 border-tof-indigo px-6 py-3 text-sm font-semibold text-tof-indigo transition hover:bg-tof-indigo hover:text-tof-yellow md:px-7 md:py-3.5 md:text-base';
+  'inline-flex items-center justify-center rounded-full border-2 border-tof-indigo bg-transparent px-6 py-3 text-sm font-semibold text-tof-indigo transition hover:bg-tof-indigo hover:text-tof-yellow md:px-7 md:py-3.5 md:text-base';
+const textLink =
+  'inline-flex font-semibold text-tof-indigo underline decoration-tof-yellow decoration-2 underline-offset-4 transition hover:text-tof-indigo/80';
 
-const matrix = [
+const matrixPillars = [
   {
     title: 'Development phases',
-    text: 'Organise the player development journey into recognisable stages, with objectives suited to different abilities and learning needs.',
+    text: 'Organise development into recognisable stages.',
+  },
+  {
+    title: 'Skill levels',
+    text: "Understand the player's current abilities.",
   },
   {
     title: 'Learning objectives',
-    text: 'Understand the skills and competencies players are working towards within each phase and level.',
+    text: 'Identify the skills players should work towards.',
   },
   {
     title: 'Player progression',
-    text: 'Use development objectives to support decisions about when players are ready for new challenges and the next stage of their development.',
-  },
-  {
-    title: 'Coaching consistency',
-    text: 'Provide coaches with a shared reference for planning training sessions, discussing player development and aligning coaching approaches.',
+    text: 'Recognise mastered skills and introduce new challenges.',
   },
 ];
 
-const steps = [
+const pathwayBullets = [
+  'Clear learning objectives.',
+  'Individual development journeys.',
+  'Challenges suited to current abilities.',
+];
+
+const workflow = [
+  { n: '01', title: 'Understand', text: "Identify the player's current abilities and learning needs." },
   {
-    number: '01',
-    title: 'Understand the player',
-    paragraphs: [
-      "Every development journey begins with understanding the player's current abilities.",
-      'Coaches use the TOF framework to identify relevant skills, learning needs and development objectives.',
-      'This helps create a clearer picture of what the player is ready to work on.',
-    ],
+    n: '02',
+    title: 'Develop',
+    text: 'Connect learning objectives to purposeful coaching activities.',
   },
   {
-    number: '02',
-    title: 'Develop through purposeful practice',
-    paragraphs: [
-      'Once development objectives are identified, coaches connect them to suitable training activities.',
-      'TOF provides practical exercises, coaching resources and interactive game formats designed to make learning structured, engaging and enjoyable.',
-      'Players work towards meaningful objectives through activities that encourage participation, repetition and improvement.',
-    ],
-  },
-  {
-    number: '03',
-    title: 'Support progression',
-    paragraphs: [
-      'As players develop, their learning objectives evolve.',
-      'The TOF Matrix provides a consistent reference for recognising progress and identifying appropriate new challenges.',
-      'This allows coaches to support development according to demonstrated skills and learning needs, rather than using age as the only indicator.',
-    ],
+    n: '03',
+    title: 'Progress',
+    text: 'Recognise mastered skills and introduce appropriate new challenges.',
   },
 ];
 
-const phases = [
-  {
-    title: 'Clear objectives',
-    text: 'Each development phase and level is connected to learning objectives that guide coaching and player development.',
-  },
-  {
-    title: 'Individual progress',
-    text: 'Players can develop at different speeds, with coaching activities adapted to their current abilities.',
-  },
-  {
-    title: 'Shared understanding',
-    text: 'A structured framework helps coaches communicate development objectives more consistently across sessions and coaching teams.',
-  },
-];
-
-const play = [
+const playItems = [
   {
     title: 'Games with a purpose',
-    text: 'Use structured games and challenges that encourage players to practise specific skills while enjoying the experience.',
+    text: 'Practise specific skills through structured games and challenges.',
+    icon: '/icons/product-box.png',
   },
   {
     title: 'Visible challenges',
-    text: 'Physical coaching formats and player materials can help make activities, goals and progress easier to understand.',
+    text: 'Make learning objectives easier for players to understand.',
+    icon: '/icons/product-doc.png',
   },
   {
     title: 'Practical coaching resources',
-    text: 'Support sessions with exercises, instructional videos, handbooks and coaching guidance connected to the development framework.',
-  },
-  {
-    title: 'Active participation',
-    text: 'Create training environments that encourage players to participate, practise and take an active role in their learning.',
+    text: 'Connect exercises, instructional videos and physical game formats to development objectives.',
+    icon: '/icons/product-boek.png',
   },
 ];
 
-const audiences = [
+const products = [
   {
-    title: 'For individual coaches',
-    text: 'Bring greater structure to training sessions with clear development objectives and supporting resources.',
+    name: START.name,
+    text: 'Bring structure and purpose to your individual coaching.',
+    href: START.href,
+    cta: 'Explore TOF Coach →',
   },
   {
-    title: 'For clubs & academies',
-    text: 'Align coaching teams around a shared approach to player development.',
+    name: GROW.name,
+    text: 'Connect your coaching team around a shared development framework.',
+    href: GROW.href,
+    cta: 'Explore TOF Club →',
   },
   {
-    title: 'For federations & organisations',
-    text: 'Support the implementation of a consistent development methodology across multiple coaching environments.',
+    name: LEAD.name,
+    text: 'Implement a customised development ecosystem across your organisation.',
+    href: LEAD.href,
+    cta: 'Explore TOF Federation →',
   },
 ];
 
-const ecosystem = [
-  {
-    title: 'TOF Matrix',
-    text: 'The structured reference for development phases, levels and learning objectives.',
-  },
-  {
-    title: 'Digital platform',
-    text: 'Access coaching resources and support player, coach and organisation management.',
-  },
-  {
-    title: 'Coaching content',
-    text: 'Use exercises, instructional videos and educational materials to support purposeful training.',
-  },
-  {
-    title: 'Physical game formats',
-    text: 'Bring development objectives into practical sessions through engaging activities, games and challenges.',
-  },
-  {
-    title: 'Implementation support',
-    text: 'Help coaching teams introduce the TOF approach into their existing programmes.',
-  },
-  {
-    title: 'Ongoing guidance & support',
-    text: 'Get practical advice, feedback and ongoing support from the TOF team.',
-  },
-];
+const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
 
 const faqs = [
   {
     q: 'What is the TOF methodology?',
-    a: 'The TOF methodology is a structured approach to player development that connects learning objectives, coaching activities and progression within a shared framework. It helps coaches plan purposeful training and support individual development.',
+    a: 'TOF is a structured approach to player development that connects individual abilities, learning objectives and purposeful coaching activities within a consistent development framework.',
   },
   {
     q: 'What is the TOF Matrix?',
-    a: 'The TOF Matrix is the structured framework at the centre of the methodology. It organises development phases, levels and learning objectives, providing coaches with a consistent reference for player development.',
+    a: 'The TOF Matrix is the foundation of the methodology. It connects development phases, skill levels and learning objectives to help coaches understand and guide player progression.',
   },
   {
-    q: 'How is TOF different from traditional age-based development?',
-    a: "TOF places greater emphasis on demonstrated skills and learning objectives rather than relying on age alone. Age can still play a role in organising training, but the methodology focuses on understanding each player's current abilities and development needs.",
+    q: 'How is TOF different from age-based development?',
+    a: 'TOF focuses on demonstrated abilities and individual learning needs rather than relying on age alone to determine development objectives.',
   },
   {
     q: 'Does TOF replace Red, Orange and Green tennis?',
-    a: 'TOF does not necessarily replace these familiar stages. Instead, its methodology aims to connect development phases and levels more closely to specific skills and learning objectives.',
+    a: 'No. TOF builds on established development stages by connecting them to structured learning objectives and individual skill progression.',
   },
   {
     q: 'Is TOF only for tennis?',
-    a: 'No. TOF currently supports tennis, padel and wheelchair tennis through sport-specific coaching resources and development content.',
+    a: 'The TOF development philosophy is applied across tennis, padel and wheelchair tennis, with resources adapted to each discipline.',
   },
   {
-    q: 'Do coaches need to use the digital platform?',
-    a: 'The methodology is the foundation of TOF. Digital tools and coaching resources support its implementation. Available resources and functionality depend on the selected license.',
-  },
-  {
-    q: 'Can clubs and federations use the same methodology?',
-    a: 'Yes. TOF offers licensing options for individual coaches, clubs, academies and larger organisations, allowing a shared development approach to be implemented at different organisational levels.',
+    q: 'Can different coaches use the same methodology?',
+    a: 'Yes. TOF provides a shared development framework that supports coaching consistency while allowing individual coaches to adapt their activities to their players.',
   },
 ];
 
-const FaqItem = ({ item }) => {
-  const [open, setOpen] = useState(false);
+/** Conceptual skill profiles — not official assessment scores */
+const SkillComparison = () => (
+  <div className="grid gap-4 sm:grid-cols-2">
+    {[
+      {
+        label: 'Player A',
+        focus: 'Develop coordination',
+        bars: [
+          { name: 'Coordination', value: 35 },
+          { name: 'Rally skills', value: 70 },
+          { name: 'Match confidence', value: 55 },
+        ],
+      },
+      {
+        label: 'Player B',
+        focus: 'Develop rally skills',
+        bars: [
+          { name: 'Coordination', value: 75 },
+          { name: 'Rally skills', value: 40 },
+          { name: 'Match confidence', value: 60 },
+        ],
+      },
+    ].map((player) => (
+      <article key={player.label} className="bg-white p-5 md:p-6">
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-tof-indigo/5">
+            <Image src="/tennisbal.png" alt="" width={24} height={24} />
+          </div>
+          <div>
+            <p className="font-heading text-lg font-semibold text-tof-indigo">{player.label}</p>
+            <p className="text-sm font-semibold text-tof-indigo/70">{player.focus}</p>
+          </div>
+        </div>
+        <p className="mt-2 text-xs font-semibold tracking-[0.14em] text-tof-indigo/45">
+          ILLUSTRATIVE SKILL PROFILE
+        </p>
+        <ul className="mt-4 space-y-3">
+          {player.bars.map((bar) => (
+            <li key={bar.name}>
+              <div className="mb-1 flex justify-between text-xs font-semibold text-tof-indigo/70">
+                <span>{bar.name}</span>
+              </div>
+              <div className="h-2 overflow-hidden bg-[#EEF0F5]">
+                <div className="h-full bg-tof-indigo" style={{ width: `${bar.value}%` }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+);
+
+const SectionShell = ({ id, tone = 'white', children, className = '' }) => {
+  const tones = {
+    white: 'bg-white',
+    soft: 'bg-[#F3F3F5]',
+    indigo: 'bg-tof-indigo text-white',
+    yellow: 'bg-tof-yellow',
+  };
   return (
-    <div className="border-b border-tof-indigo/15">
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-start justify-between gap-4 py-5 text-left"
-        aria-expanded={open}
-      >
-        <span className="font-heading text-lg font-semibold text-tof-indigo md:text-xl">{item.q}</span>
-        <span className="mt-1 text-xl font-semibold text-tof-indigo" aria-hidden>
-          {open ? '−' : '+'}
-        </span>
-      </button>
-      {open && <p className={`pb-5 ${body}`}>{item.a}</p>}
-    </div>
+    <section id={id} className={`scroll-mt-24 py-12 md:py-16 ${tones[tone]} ${className}`}>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
+    </section>
   );
 };
 
 const MethodologyPage = () => {
+  const [openFaq, setOpenFaq] = useState(-1);
+  const heroRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroImageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
+
   return (
     <div className="bg-white pt-20 text-tof-indigo">
-      <SubpageHero route="/methodology" />
-
-      <section className="bg-white py-16 md:py-24">
-        <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-          <p className={eyebrow}>The TOF methodology</p>
-          <h1 className={`mt-4 ${heading}`}>
-            Every player develops differently. Every player deserves a clear path.
-          </h1>
-          <div className={`mt-6 space-y-4 ${body}`}>
-            <p>Great coaching starts with understanding the player.</p>
-            <p>
-              The TOF methodology brings structure to player development by connecting individual
-              skills, clear learning objectives and purposeful coaching activities.
+      {/* 01 — Hero */}
+      <section ref={heroRef} className="relative overflow-hidden bg-white pb-12 pt-8 md:pb-16 md:pt-10">
+        <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
+          <div>
+            <p className={eyebrow}>THE TOF METHODOLOGY</p>
+            <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
+              Every player deserves a clear path to progress.
+            </h1>
+            <p className={`mt-6 ${body}`}>
+              A structured approach to player development that connects individual abilities,
+              learning objectives and purposeful coaching activities.
             </p>
-            <p>
-              Rather than relying on age alone, TOF helps coaches focus on what players can do, what
-              they need to learn and how to support their next steps.
-            </p>
-            <p>
-              Built around the TOF Matrix, the methodology provides a consistent approach to
-              development that can be applied across coaches, clubs and organisations.
-            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <a href="#matrix" className={yellowButton} data-cta="hero-matrix">
+                Discover the TOF Matrix
+              </a>
+              <a href="/platform" className={outlineButton} data-cta="hero-platform">
+                Explore the TOF platform
+              </a>
+            </div>
           </div>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/platform" className={yellowButton}>
+          <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
+            <ProductScreenshot
+              asset={METHODOLOGY_SCREENSHOTS.hero}
+              caption="One framework. Individual journeys."
+              priority
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 02 — Trust */}
+      <section className="bg-tof-indigo py-8 md:py-10">
+        <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
+            Official KNLTB Youth Partner
+          </p>
+          <p className="mt-2 text-base font-semibold text-white md:text-lg">
+            Developed through practical coaching experience in the Netherlands. Built for coaches
+            worldwide.
+          </p>
+        </div>
+      </section>
+
+      {/* 03 — Skill-based development */}
+      <SectionShell id="skill-based" tone="soft">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p className={eyebrow}>A DIFFERENT APPROACH TO DEVELOPMENT</p>
+            <h2 className={`mt-3 ${heading}`}>Same age. Different skills. Different needs.</h2>
+            <p className={`mt-5 ${body}`}>
+              Every player develops at their own pace. Age provides a useful starting point, but it
+              doesn&apos;t tell the whole story.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              TOF helps coaches understand what players can already do, what they need to learn and
+              which challenges should come next.
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <div className="bg-white p-4">
+                <p className="text-xs font-semibold tracking-[0.14em] text-tof-indigo/45">
+                  NOT SIMPLY
+                </p>
+                <p className="mt-2 font-heading text-lg font-semibold text-tof-indigo">
+                  How old is this player?
+                </p>
+              </div>
+              <div className="bg-tof-indigo p-4 text-white">
+                <p className="text-xs font-semibold tracking-[0.14em] text-tof-yellow">BUT</p>
+                <p className="mt-2 font-heading text-lg font-semibold text-white">
+                  What can this player do, and what comes next?
+                </p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p className="mb-3 text-center text-sm font-semibold text-tof-indigo/60">
+              Different abilities. Different learning objectives.
+            </p>
+            <SkillComparison />
+          </div>
+        </div>
+      </SectionShell>
+
+      {/* 04 — TOF Matrix */}
+      <SectionShell id="matrix" tone="white">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>THE FOUNDATION OF TOF</p>
+          <h2 className={`mt-3 ${heading}`}>A clear framework for player development.</h2>
+          <p className={`mt-5 ${body}`}>
+            The TOF Matrix connects development phases, skill levels and learning objectives, giving
+            coaches a structured reference for every player&apos;s development journey.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 max-w-4xl">
+          <ProductScreenshot
+            asset={METHODOLOGY_SCREENSHOTS.matrix}
+            caption="The TOF Matrix"
+          />
+        </div>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {matrixPillars.map((item, i) => (
+            <article key={item.title} className="bg-[#F3F3F5] p-5 text-center md:p-6">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-heading text-base font-semibold text-tof-indigo">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a href="/platform#swirl" className={textLink}>
+            Explore the interactive TOF Swirl →
+          </a>
+        </div>
+      </SectionShell>
+
+      {/* 05 — Individual pathways */}
+      <SectionShell id="pathway" tone="soft">
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p className={eyebrow}>STRUCTURE WITH ROOM TO GROW</p>
+            <h2 className={`mt-3 ${heading}`}>Development at the player&apos;s pace.</h2>
+            <p className={`mt-5 ${body}`}>
+              TOF builds on established youth tennis stages, including Red, Orange and Green, by
+              connecting progression to demonstrated abilities and clear learning objectives.
+            </p>
+            <p className={`mt-4 ${body}`}>
+              Players can develop at different speeds while working within a shared framework.
+            </p>
+            <ul className="mt-5 space-y-2">
+              {pathwayBullets.map((item) => (
+                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ProductScreenshot
+            asset={METHODOLOGY_SCREENSHOTS.pathway}
+            caption="Development at the player's pace"
+          />
+        </div>
+      </SectionShell>
+
+      {/* 06 — Coaching workflow */}
+      <SectionShell id="workflow" tone="yellow">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>FROM OBJECTIVES TO ON-COURT LEARNING</p>
+          <h2 className={`mt-3 ${heading}`}>Understand. Develop. Progress.</h2>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-0 md:grid-cols-3">
+          {workflow.map((step, i) => (
+            <article
+              key={step.n}
+              className={`bg-white p-6 text-center md:p-8 ${
+                i < workflow.length - 1 ? 'md:border-r md:border-tof-indigo/10' : ''
+              }`}
+            >
+              <p className="mx-auto inline-flex min-w-[3.5rem] items-center justify-center bg-tof-indigo px-3 py-1.5 font-heading text-3xl font-semibold text-tof-yellow md:text-4xl">
+                {step.n}
+              </p>
+              <h3 className="mt-3 font-heading text-2xl font-semibold text-tof-indigo">{step.title}</h3>
+              <p className="mt-2 text-sm font-semibold text-tof-indigo/70">{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </SectionShell>
+
+      {/* 07 — Learning through play */}
+      <SectionShell id="play" tone="white">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>STRUCTURED DEVELOPMENT. ENGAGING COACHING.</p>
+          <h2 className={`mt-3 ${heading}`}>Serious development doesn&apos;t have to feel serious.</h2>
+          <p className={`mt-5 ${body}`}>
+            TOF brings learning objectives to life through games, challenges and practical coaching
+            activities that make development engaging and enjoyable.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:grid-cols-3">
+          {playItems.map((item) => (
+            <article key={item.title} className="bg-[#F3F3F5] p-6 text-center md:p-7">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center">
+                <Image src={item.icon} alt="" width={56} height={56} className="object-contain" />
+              </div>
+              <h3 className="mt-4 font-heading text-lg font-semibold text-tof-indigo">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mx-auto mt-8 max-w-2xl text-center font-heading text-lg font-semibold text-tof-indigo md:text-xl">
+          Every activity has a purpose. Every player has an opportunity to progress.
+        </p>
+        <div className="mt-6 text-center">
+          <a href="/coaching-videos" className={textLink}>
+            See the methodology in action →
+          </a>
+        </div>
+      </SectionShell>
+
+      {/* 08 — One shared methodology */}
+      <SectionShell id="shared" tone="soft">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>CONSISTENCY WITHOUT LIMITING CREATIVITY</p>
+          <h2 className={`mt-3 ${heading}`}>Different coaches. One development approach.</h2>
+          <p className={`mt-5 ${body}`}>
+            Give coaches a shared framework for understanding player development while allowing them
+            to bring their own experience, creativity and personality to the court.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-6xl gap-3 md:grid-cols-3">
+          {products.map((product) => (
+            <article key={product.name} className="flex flex-col bg-white p-6 md:p-7">
+              <p className="text-xs font-semibold tracking-[0.18em] text-tof-indigo/55">
+                {product.name.toUpperCase()}
+              </p>
+              <h3 className="mt-3 font-heading text-xl font-semibold text-tof-indigo">{product.name}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-tof-indigo/75">{product.text}</p>
+              <a href={product.href} className={`${textLink} mt-5`}>
+                {product.cta}
+              </a>
+            </article>
+          ))}
+        </div>
+      </SectionShell>
+
+      {/* 09 — Sports */}
+      <section id="sports" className="scroll-mt-24 bg-white py-10 md:py-12">
+        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
+          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
+            One methodology. Three disciplines.
+          </h2>
+          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
+            Sport-specific learning objectives and coaching resources.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
+            {sports.map((sport) => (
+              <div
+                key={sport}
+                className="inline-flex items-center gap-2 bg-[#F3F3F5] px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
+              >
+                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
+                {sport}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10 — FAQs */}
+      <SectionShell id="faq" tone="soft">
+        <div className="mx-auto max-w-3xl">
+          <p className={`${eyebrow} text-center`}>GOOD TO KNOW</p>
+          <h2 className={`mt-3 text-center ${heading}`}>Understanding the TOF methodology.</h2>
+          <div className="mt-8 space-y-2">
+            {faqs.map((item, i) => {
+              const open = openFaq === i;
+              return (
+                <div key={item.q} className="border border-tof-indigo/10 bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(open ? -1 : i)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                    aria-expanded={open}
+                  >
+                    <span className="font-semibold text-tof-indigo">{item.q}</span>
+                    <span className="text-tof-indigo/50" aria-hidden>
+                      {open ? '−' : '+'}
+                    </span>
+                  </button>
+                  {open ? (
+                    <p className="border-t border-tof-indigo/10 px-5 py-4 text-sm leading-relaxed text-tof-indigo/75">
+                      {item.a}
+                    </p>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </SectionShell>
+
+      {/* 11 — Final CTA */}
+      <section className="scroll-mt-24 bg-tof-yellow py-12 md:py-14">
+        <div className="container mx-auto max-w-2xl px-4 text-center sm:px-6">
+          <p className={eyebrow}>PUT THE METHODOLOGY INTO PRACTICE</p>
+          <h2 className={`mt-3 ${heading}`}>Give every player a clear path to progress.</h2>
+          <p className={`mt-4 ${body}`}>
+            Discover the tools and resources that bring the TOF methodology to life.
+          </p>
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href="/platform"
+              className="inline-flex items-center justify-center rounded-full bg-tof-indigo px-6 py-3 text-sm font-semibold text-tof-yellow transition hover:bg-tof-indigo/90 md:px-7 md:py-3.5 md:text-base"
+              data-cta="final-platform"
+            >
               Explore the TOF platform
             </a>
-            <a href="/licenses" className={outlineButton}>
-              Discover TOF licenses
+            <a href="/licenses" className={outlineButton} data-cta="final-licenses">
+              Find your TOF licence →
             </a>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className={eyebrow}>A different approach to development</p>
-          <h2 className={`mt-4 ${heading}`}>Same age. Different skills. Different needs.</h2>
-          <div className={`mt-6 space-y-4 ${body}`}>
-            <p>Every young player follows their own development journey.</p>
-            <p>
-              Some children develop strong rally skills early. Others may demonstrate good
-              coordination, tactical understanding or confidence in match situations.
-            </p>
-            <p>
-              Traditional age-based groupings provide a useful organisational structure, but age
-              alone cannot fully describe a player&apos;s abilities or learning needs.
-            </p>
-            <p>TOF approaches development from a different perspective.</p>
-            <p>
-              By working with structured learning objectives, coaches can better understand each
-              player&apos;s current abilities and identify the skills they should develop next.
-            </p>
-            <p>The result is a more individual approach within a consistent coaching framework.</p>
-            <p className="font-semibold text-tof-indigo">Not simply: How old is this player?</p>
-            <p className="font-semibold text-tof-indigo">
-              But: What can this player do, and what comes next?
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={eyebrow}>The foundation of the methodology</p>
-            <h2 className={`mt-4 ${heading}`}>A clear framework for player development.</h2>
-            <div className={`mt-6 space-y-4 ${body}`}>
-              <p>At the heart of TOF is the TOF Matrix.</p>
-              <p>
-                The Matrix connects development phases, levels and learning objectives within a
-                structured framework, helping coaches understand and guide player progression.
-              </p>
-              <p>
-                Instead of treating development as a collection of unrelated exercises, TOF provides
-                a clear relationship between the skills players are learning and the activities used
-                to develop them.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-            {matrix.map((item) => (
-              <article key={item.title} className="bg-[#F3F3F5] p-6 md:p-8">
-                <h3 className="font-heading text-xl font-semibold text-tof-indigo md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className={`mx-auto mt-10 max-w-3xl text-center font-semibold text-tof-indigo`}>
-            The TOF Matrix connects where a player is, what they are learning and where they can
-            progress next.
+          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
+            Official KNLTB Youth Partner
           </p>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={eyebrow}>Understand • develop • progress</p>
-            <h2 className={`mt-4 ${heading}`}>From development objectives to on-court learning.</h2>
-            <p className={`mt-6 ${body}`}>
-              The TOF approach connects three essential elements of effective player development.
-            </p>
-          </div>
-          <div className="mx-auto mt-12 max-w-4xl space-y-4">
-            {steps.map((item) => (
-              <article key={item.number} className="bg-[#F3F3F5] p-6 md:p-8">
-                <p className="text-xs font-semibold tracking-[0.18em] text-tof-indigo/60">
-                  {item.number}
-                </p>
-                <h3 className="mt-3 font-heading text-2xl font-semibold text-tof-indigo">
-                  {item.title}
-                </h3>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">
-                  {item.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={eyebrow}>Structure with room for individual progress</p>
-            <h2 className={`mt-4 ${heading}`}>A development pathway that grows with the player.</h2>
-            <div className={`mt-6 space-y-4 ${body}`}>
-              <p>
-                Youth tennis commonly uses Red, Orange and Green stages to support the transition
-                towards full-court tennis.
-              </p>
-              <p>
-                These stages provide an accessible way to organise training environments, equipment
-                and playing formats.
-              </p>
-              <p>
-                TOF builds on the importance of structured development by connecting phases and levels
-                to specific learning objectives.
-              </p>
-              <p>
-                The ambition is to make player progression more closely connected to demonstrated
-                abilities, giving coaches a clearer understanding of what players have learned and
-                what they should develop next.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-            {phases.map((item) => (
-              <article key={item.title} className="bg-[#F3F3F5] p-6 md:p-8">
-                <h3 className="font-heading text-xl font-semibold text-tof-indigo md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className={`mx-auto mt-10 max-w-3xl text-center font-semibold text-tof-indigo`}>
-            A player&apos;s development is more than their age. It is the skills they build along
-            the way.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-tof-indigo py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm">
-              Purposeful practice. Engaging experiences.
-            </p>
-            <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-white md:text-4xl lg:text-[2.75rem]">
-              Serious development doesn&apos;t have to feel serious.
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-white/85 md:text-lg md:leading-8">
-              <p>Children learn through movement, exploration, repetition and play.</p>
-              <p>
-                TOF brings learning objectives to life through practical activities and interactive
-                coaching formats that make training engaging while maintaining a clear development
-                purpose.
-              </p>
-              <p>Rather than separating enjoyment from improvement, TOF brings them together.</p>
-            </div>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-            {play.map((item) => (
-              <article key={item.title} className="bg-white p-6 md:p-8">
-                <h3 className="font-heading text-xl font-semibold text-tof-indigo md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <p className="mx-auto mt-10 max-w-3xl text-center font-semibold text-tof-yellow">
-            Every activity has a purpose. Every player has an opportunity to progress.
-          </p>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={eyebrow}>Consistency across the coaching team</p>
-            <h2 className={`mt-4 ${heading}`}>Different coaches. One development approach.</h2>
-            <div className={`mt-6 space-y-4 ${body}`}>
-              <p>
-                A structured methodology becomes especially valuable when multiple coaches work with
-                the same players.
-              </p>
-              <p>
-                Without a shared framework, training objectives and approaches can vary significantly
-                between sessions and coaching teams.
-              </p>
-              <p>
-                TOF provides a common reference for understanding player development, selecting
-                suitable activities and discussing progression.
-              </p>
-              <p>
-                This helps clubs and academies create greater consistency while allowing individual
-                coaches to bring their own experience and personality to the court.
-              </p>
-            </div>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-            {audiences.map((item) => (
-              <article key={item.title} className="bg-[#F3F3F5] p-6 md:p-8">
-                <h3 className="font-heading text-xl font-semibold text-tof-indigo md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <a href="/licenses" className={yellowButton}>
-              Explore TOF licenses
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={eyebrow}>Supported by the TOF ecosystem</p>
-            <h2 className={`mt-4 ${heading}`}>The framework behind the tools.</h2>
-            <p className={`mt-6 ${body}`}>
-              The TOF methodology is the foundation. The TOF ecosystem provides the resources to put
-              it into practice.
-            </p>
-          </div>
-          <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 md:gap-5">
-            {ecosystem.map((item) => (
-              <article key={item.title} className="bg-[#F3F3F5] p-6 md:p-8">
-                <h3 className="font-heading text-xl font-semibold text-tof-indigo md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <a href="/platform" className={yellowButton}>
-              Discover the TOF platform
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#F3F3F5] py-16 md:py-24">
-        <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className={eyebrow}>Built by coaches. Developed for coaches.</p>
-          <h2 className={`mt-4 ${heading}`}>A methodology shaped by real coaching experience.</h2>
-          <div className={`mt-6 space-y-4 ${body}`}>
-            <p>
-              TOF sports was developed in the Netherlands through practical experience in youth
-              sports coaching and player development.
-            </p>
-            <p>
-              The methodology combines structured learning objectives with engaging activities and
-              coaching resources designed for real training environments.
-            </p>
-            <p>
-              As TOF expands internationally, the ambition remains the same: to make player
-              development clearer, coaching more consistent and learning more enjoyable.
-            </p>
-            <p>
-              The methodology provides a common foundation while allowing coaches and organisations
-              to adapt implementation to their own environment.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white py-16 md:py-24">
-        <div className="container mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className={`${eyebrow} text-center`}>Frequently asked questions</p>
-          <h2 className={`mt-4 text-center ${heading}`}>Common questions about the methodology.</h2>
-          <div className="mt-10">
-            {faqs.map((item) => (
-              <FaqItem key={item.q} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-white pb-16 md:pb-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#F3F3F5] px-6 py-14 text-center sm:px-10 md:px-16 md:py-20">
-            <p className={eyebrow}>Put the TOF methodology into practice</p>
-            <h2 className={`mt-4 ${heading}`}>Give every player a clear path to progress.</h2>
-            <div className={`mx-auto mt-6 max-w-3xl space-y-4 ${body}`}>
-              <p>
-                Bring structure to your coaching programme with clear development objectives,
-                practical training resources and a shared approach to player progression.
-              </p>
-              <p>
-                Whether you&apos;re coaching individual players or supporting an entire organisation,
-                TOF provides the methodology and tools to help you move forward.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a href="/licenses" className={yellowButton}>
-                Explore TOF licenses
-              </a>
-              <a href="/contact" className={outlineButton}>
-                Contact TOF sports
-              </a>
-            </div>
-          </div>
         </div>
       </section>
     </div>

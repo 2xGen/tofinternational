@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { START } from '@/data/pricing';
 
 const footerLinkClass = 'text-sm text-white/80 transition-colors hover:text-tof-yellow';
 
@@ -25,22 +26,36 @@ const Footer = () => {
               />
             </a>
             <p className="mt-6 text-sm font-semibold tracking-wide text-white">
-              TOF sports international
+              TOF Sports International
             </p>
             <p className="mt-2 text-sm text-white/70">Structured development. Engaging coaching.</p>
+            <p className="mt-4 text-sm text-white/70">
+              Official KNLTB Youth Partner. Developed in the Netherlands. Built for coaches
+              worldwide.
+            </p>
           </div>
 
           <div>
-            <h3 className="mb-4 text-base font-semibold text-white">Snelle Links</h3>
+            <h3 className="mb-4 text-base font-semibold text-white">Quick links</h3>
             <ul className="space-y-1">
               <li>
-                <Link href="/" className={footerLinkClass}>
-                  Home
+                <Link href="/coaches" className={footerLinkClass}>
+                  For Coaches
                 </Link>
               </li>
               <li>
-                <Link href="/about" className={footerLinkClass}>
-                  Over TOF
+                <Link href="/clubs" className={footerLinkClass}>
+                  For Clubs
+                </Link>
+              </li>
+              <li>
+                <Link href="/federations" className={footerLinkClass}>
+                  For Federations
+                </Link>
+              </li>
+              <li>
+                <Link href="/methodology" className={footerLinkClass}>
+                  Methodology
                 </Link>
               </li>
               <li>
@@ -49,8 +64,18 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
+                <Link href="/coaching-videos" className={footerLinkClass}>
+                  Coaching Videos
+                </Link>
+              </li>
+              <li>
                 <Link href="/licenses" className={footerLinkClass}>
                   Licenses
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className={footerLinkClass}>
+                  About TOF
                 </Link>
               </li>
               <li>
@@ -58,9 +83,20 @@ const Footer = () => {
                   Contact
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-base font-semibold text-white">Legal</h3>
+            <ul className="space-y-1">
               <li>
                 <Link href="/privacy" className={footerLinkClass}>
                   Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className={footerLinkClass}>
+                  Terms & Conditions
                 </Link>
               </li>
               <li>
@@ -73,46 +109,26 @@ const Footer = () => {
                   }}
                   className={footerLinkClass}
                 >
-                  Cookie Instellingen
+                  Cookie Settings
                 </button>
               </li>
             </ul>
-          </div>
-
-          <div>
-            <h3 className="mb-4 text-base font-semibold text-white">TOF Methode</h3>
-            <ul className="space-y-1">
-              <li>
-                <Link href="/methodology" className={footerLinkClass}>
-                  Over de methode
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className={footerLinkClass}>
-                  Spelen
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className={footerLinkClass}>
-                  Leren
-                </Link>
-              </li>
-              <li>
-                <Link href="/methodology" className={footerLinkClass}>
-                  Sparen
-                </Link>
-              </li>
-            </ul>
+            <Link
+              href={START.href}
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-tof-yellow px-5 py-2.5 text-sm font-semibold text-tof-indigo transition hover:bg-tof-yellow/90"
+            >
+              {START.ctaLabel}
+            </Link>
           </div>
 
           <div>
             <h3 className="mb-4 text-base font-semibold text-white">Contact</h3>
             <div className="space-y-1 text-sm text-white/80">
               <p>M. van Nispenstraat 16</p>
-              <p>3201KC Spijkenisse</p>
+              <p>3201 KC Spijkenisse, The Netherlands</p>
               <p>
                 <a href="tel:+31613252559" className="transition-colors hover:text-tof-yellow">
-                  06 13 25 25 59
+                  +31 6 13 25 25 59
                 </a>
               </p>
               <p>
@@ -121,30 +137,22 @@ const Footer = () => {
                 </a>
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex items-center justify-center rounded-full bg-tof-yellow px-5 py-2.5 text-sm font-semibold text-tof-indigo transition hover:bg-tof-yellow/90"
-            >
-              Contact opnemen
-            </Link>
 
-            <h3 className="mb-3 mt-8 text-base font-semibold text-white">Bedrijfsgegevens</h3>
+            <h3 className="mb-3 mt-8 text-base font-semibold text-white">Company information</h3>
             <div className="space-y-1 text-sm text-white/80">
               <p>KVK: 70507929</p>
-              <p>BTW: NL858349954B01</p>
-              <p>IBAN: NL56KNAB0257029400</p>
-              <p>BIC: KNABNL2H</p>
+              <p>VAT: NL858349954B01</p>
             </div>
           </div>
         </div>
 
         <div className="mt-12 border-t border-white/15 pt-6 text-center">
           <p className="text-sm leading-relaxed text-white/70">
-            Powered by KNLTB. Professionele, speelse tools voor een modern tennis- en
-            padelprogramma.
+            Official KNLTB Youth Partner. Professional, playful tools for modern tennis and padel
+            programmes.
           </p>
           <p className="mt-3 text-sm text-white/70">
-            © TOF Sports 2018-2026. Alle rechten voorbehouden.
+            © TOF Sports 2018–2026. All rights reserved.
           </p>
         </div>
       </div>

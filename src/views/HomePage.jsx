@@ -45,6 +45,8 @@ const ecosystem = [
   {
     title: 'Coaching resources',
     text: 'Exercises, instructional videos, handbooks and practical coaching guidance.',
+    href: '/coaching-videos',
+    cta: 'Explore coaching videos →',
   },
   {
     title: 'Interactive game formats',
@@ -59,27 +61,30 @@ const ecosystem = [
 const licenses = [
   {
     id: 'start',
-    kicker: 'Start',
+    kicker: 'Coach',
     title: 'For individual coaches',
-    text: "Bring structure and purpose to your coaching with access to TOF's methodology, app and training resources.",
-    price: 'From €7.50/month',
-    href: '/licenses#start',
+    text: 'Access the TOF methodology, coaching app, video library and development resources through a personal coaching licence.',
+    price: '$120/year',
+    href: '/coaches',
+    cta: 'Get started',
   },
   {
     id: 'grow',
-    kicker: 'Grow',
+    kicker: 'Club',
     title: 'For clubs & academies',
-    text: 'Create a consistent development approach across your coaching team, supported by shared resources and digital management tools.',
-    price: 'From €2,500/year',
-    href: '/licenses#grow',
+    text: 'Bring coaches and players together within a shared digital environment, supported by club management tools and implementation guidance.',
+    price: 'Tailored to your organisation',
+    href: '/clubs',
+    cta: 'Request a demo',
   },
   {
     id: 'lead',
-    kicker: 'Lead',
+    kicker: 'Federation',
     title: 'For federations & strategic partners',
-    text: 'Implement a structured development framework across clubs, regions or national programmes with dedicated support and a tailored digital environment.',
+    text: 'Build your own branded, localised digital development ecosystem — powered by TOF, adapted to your national programme.',
     price: 'Custom licensing',
-    href: '/licenses#lead',
+    href: '/federations',
+    cta: 'Discuss a partnership',
   },
 ];
 
@@ -178,6 +183,11 @@ const HomePage = () => {
                   {item.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-tof-indigo/80 md:text-base">{item.text}</p>
+                {item.href ? (
+                  <a href={item.href} className="mt-4 inline-flex font-semibold text-tof-indigo underline decoration-tof-yellow decoration-2 underline-offset-4">
+                    {item.cta}
+                  </a>
+                ) : null}
               </article>
             ))}
           </div>
@@ -192,7 +202,7 @@ const HomePage = () => {
       <section id="who" className="scroll-mt-24 bg-white pb-16 md:pb-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="bg-tof-yellow px-6 py-14 sm:px-10 md:px-16 md:py-20">
-            <p className={`${eyebrow} text-center`}>Start • grow • lead</p>
+            <p className={`${eyebrow} text-center`}>Coach • club • federation</p>
             <h2 className={`mx-auto mt-4 max-w-3xl text-center ${heading}`}>
               One methodology. Built to grow with you.
             </h2>
@@ -214,7 +224,7 @@ const HomePage = () => {
                       href={item.href}
                       className={`${yellowButton} h-12 w-fit whitespace-nowrap md:h-14`}
                     >
-                      Explore {item.kicker.toLowerCase()}
+                      {item.cta}
                     </a>
                   </div>
                 </article>
@@ -226,6 +236,31 @@ const HomePage = () => {
               </a>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="bg-tof-indigo py-12 md:py-14">
+        <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
+          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
+            Official KNLTB Youth Partner
+          </p>
+          <p className="mt-3 text-lg font-semibold text-white md:text-xl">
+            Developed in the Netherlands. Built for coaches worldwide.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 md:pb-24">
+        <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <p className={eyebrow}>TOF Sports ambassador</p>
+          <h2 className={`mt-4 ${heading}`}>Expertise that supports better player development.</h2>
+          <p className={`mt-6 ${body}`}>
+            Ruben Neyens supports the international development of TOF Sports and its approach to
+            purposeful player development.
+          </p>
+          <a href="/ambassadors/ruben-neyens" className={`${yellowButton} mt-8`}>
+            Meet Ruben Neyens
+          </a>
         </div>
       </section>
 
@@ -308,18 +343,18 @@ const HomePage = () => {
 
       <section className="bg-tof-yellow py-16 md:py-24">
         <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className={eyebrow}>Bring TOF to your organisation</p>
-          <h2 className={`mt-4 ${heading}`}>Better structure. Better coaching. Better development.</h2>
+          <p className={eyebrow}>Start coaching with purpose</p>
+          <h2 className={`mt-4 ${heading}`}>Give every player a clear path to progress.</h2>
           <p className={`mt-6 ${body}`}>
-            Discover how TOF can support your coaching programme with a clear methodology, practical
-            resources and connected digital tools.
+            Start coaching with a structured development methodology, practical resources and digital
+            tools designed for the court.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/licenses" className={indigoButton}>
-              Explore licensing options
+            <a href="/coaches" className={indigoButton}>
+              Get started — $120/year
             </a>
-            <a href="/contact" className={outlineButton}>
-              Contact TOF sports
+            <a href="/platform" className={outlineButton}>
+              Explore the platform
             </a>
           </div>
         </div>

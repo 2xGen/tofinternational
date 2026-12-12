@@ -3,10 +3,11 @@
 import { usePathname } from 'next/navigation';
 import Navbar from './Navbar';
 
+const HIDE_NAVBAR = new Set(['/test', '/commercial-roadmap-2027']);
+
 export default function ConditionalNavbar() {
   const pathname = usePathname();
-  const showNavbar = pathname !== '/test';
-  
-  return showNavbar ? <Navbar /> : null;
+  if (HIDE_NAVBAR.has(pathname)) return null;
+  return <Navbar />;
 }
 
