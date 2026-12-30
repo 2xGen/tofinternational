@@ -9,6 +9,8 @@ import {
   ProductScreenshot,
   ScreenshotTabs,
 } from '@/components/coaches/ProductScreenshot';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import SportStrip from '@/components/SportStrip';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -99,7 +101,6 @@ const customisationItems = [
   { title: 'Your environment', text: 'Dedicated infrastructure and tailored functionality.' },
 ];
 
-const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
 
 const licences = [
   {
@@ -210,13 +211,13 @@ const PlatformPage = () => {
       <section ref={heroRef} className="relative overflow-hidden bg-white pb-10 pt-8 md:pb-14 md:pt-10">
         <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
           <div>
-            <p className={eyebrow}>THE TOF SPORTS PLATFORM</p>
+            <p className={eyebrow}>THE TOF TENNIS PLATFORM</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
-              Player development. Connected.
+              Tennis player development. Connected.
             </h1>
             <p className={`mt-6 ${body}`}>
-              Explore learning objectives, access coaching videos, track player progress and manage
-              your coaching environment — all within one digital platform.
+              Explore tennis learning objectives, access coaching videos, track player progress and
+              manage your tennis coaching environment — all within one digital platform.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#features" className={yellowButton} data-cta="hero-features">
@@ -240,12 +241,9 @@ const PlatformPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed through practical coaching experience in the Netherlands. Built for coaches
-            worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -551,28 +549,7 @@ const PlatformPage = () => {
         </div>
       </SectionShell>
 
-      {/* 10 — Sports */}
-      <section id="sports" className="scroll-mt-24 bg-white py-10 md:py-12">
-        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
-            One methodology. Three disciplines.
-          </h2>
-          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
-            Sport-specific learning objectives and coaching resources.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            {sports.map((sport) => (
-              <div
-                key={sport}
-                className="inline-flex items-center gap-2 bg-[#F3F3F5] px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
-              >
-                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
-                {sport}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SportStrip />
 
       {/* 11 — Choose your licence */}
       <SectionShell id="licences" tone="soft">
@@ -653,9 +630,7 @@ const PlatformPage = () => {
               Explore the methodology →
             </a>
           </div>
-          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" className="mt-5" logoClassName="h-11" />
         </div>
       </section>
     </div>

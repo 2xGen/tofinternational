@@ -6,6 +6,8 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { START, GROW, LEAD } from '@/data/pricing';
 import { METHODOLOGY_SCREENSHOTS } from '@/data/methodologyScreenshots';
 import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import SportStrip from '@/components/SportStrip';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -96,12 +98,10 @@ const products = [
   },
 ];
 
-const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
-
 const faqs = [
   {
     q: 'What is the TOF methodology?',
-    a: 'TOF is a structured approach to player development that connects individual abilities, learning objectives and purposeful coaching activities within a consistent development framework.',
+    a: 'TOF is a structured youth tennis methodology that connects individual abilities, learning objectives and purposeful tennis coaching activities within a consistent development framework.',
   },
   {
     q: 'What is the TOF Matrix?',
@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     q: 'Is TOF only for tennis?',
-    a: 'The TOF development philosophy is applied across tennis, padel and wheelchair tennis, with resources adapted to each discipline.',
+    a: 'TOF is currently focused on tennis, including youth tennis development through Red, Orange and Green pathways. The methodology is structured so additional sports can be added later.',
   },
   {
     q: 'Can different coaches use the same methodology?',
@@ -208,13 +208,13 @@ const MethodologyPage = () => {
       <section ref={heroRef} className="relative overflow-hidden bg-white pb-12 pt-8 md:pb-16 md:pt-10">
         <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
           <div>
-            <p className={eyebrow}>THE TOF METHODOLOGY</p>
+            <p className={eyebrow}>THE TOF YOUTH TENNIS METHODOLOGY</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
-              Every player deserves a clear path to progress.
+              Every tennis player deserves a clear path to progress.
             </h1>
             <p className={`mt-6 ${body}`}>
-              A structured approach to player development that connects individual abilities,
-              learning objectives and purposeful coaching activities.
+              A structured youth tennis methodology that connects individual abilities, learning
+              objectives and purposeful tennis coaching activities.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#matrix" className={yellowButton} data-cta="hero-matrix">
@@ -238,12 +238,9 @@ const MethodologyPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed through practical coaching experience in the Netherlands. Built for coaches
-            worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -434,28 +431,7 @@ const MethodologyPage = () => {
         </div>
       </SectionShell>
 
-      {/* 09 — Sports */}
-      <section id="sports" className="scroll-mt-24 bg-white py-10 md:py-12">
-        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
-            One methodology. Three disciplines.
-          </h2>
-          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
-            Sport-specific learning objectives and coaching resources.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            {sports.map((sport) => (
-              <div
-                key={sport}
-                className="inline-flex items-center gap-2 bg-[#F3F3F5] px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
-              >
-                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
-                {sport}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SportStrip />
 
       {/* 10 — FAQs */}
       <SectionShell id="faq" tone="soft">
@@ -510,9 +486,7 @@ const MethodologyPage = () => {
               Find your TOF licence →
             </a>
           </div>
-          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" className="mt-5" logoClassName="h-11" />
         </div>
       </section>
     </div>

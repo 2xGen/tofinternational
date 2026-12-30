@@ -26,25 +26,25 @@ export const metadata = MAINTENANCE_MODE
   ? {
       title: 'TOF sports international',
       description:
-        'Practical tools, structured development methods and engaging activities for tennis and padel coaches, clubs and academies.',
+        'Youth tennis development tools, structured tennis methodology and practical coaching resources for tennis coaches, clubs and federations.',
       icons: siteIcons,
       openGraph: {
         title: 'TOF sports international',
         description:
-          'Practical tools, structured development methods and engaging activities for tennis and padel coaches, clubs and academies.',
+          'Youth tennis development tools, structured tennis methodology and practical coaching resources for tennis coaches, clubs and federations.',
         type: 'website',
         locale: 'en',
       },
     }
   : {
-      title: 'TOF sports international — Structured development. Engaging coaching.',
+      title: 'Youth Tennis Development Methodology | TOF Sports',
       description:
-        'TOF Sports brings structure to player development through a proven coaching methodology, clear learning objectives and practical training tools.',
+        'TOF Sports supports youth tennis development with a structured tennis methodology, practical coaching videos and digital tools for tennis coaches, clubs and federations.',
       icons: siteIcons,
       openGraph: {
-        title: 'TOF sports international — Structured development. Engaging coaching.',
+        title: 'Youth Tennis Development Methodology | TOF Sports',
         description:
-          'TOF Sports brings structure to player development through a proven coaching methodology, clear learning objectives and practical training tools.',
+          'TOF Sports supports youth tennis development with a structured tennis methodology, practical coaching videos and digital tools for tennis coaches, clubs and federations.',
         type: 'website',
         locale: 'en',
       },

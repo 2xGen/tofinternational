@@ -3,6 +3,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import HeroSection from '@/components/HeroSection';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import { TENNIS } from '@/data/sports';
 
 const fadeUp = {
   initial: { opacity: 0, y: 20 },
@@ -107,20 +109,10 @@ const benefits = [
   },
 ];
 
-const sports = [
-  {
-    title: 'Tennis',
-    text: 'Structured learning pathways, coaching formats and development objectives.',
-  },
-  {
-    title: 'Padel',
-    text: 'Sport-specific exercises and resources supporting purposeful player development.',
-  },
-  {
-    title: 'Wheelchair tennis',
-    text: 'Adapted coaching content and development resources supported by specialist expertise.',
-  },
-];
+const sports = TENNIS.stages.map((stage) => ({
+  title: stage.label,
+  text: stage.text,
+}));
 
 const HomePage = () => {
   return (
@@ -134,8 +126,8 @@ const HomePage = () => {
             <h2 className={`mt-4 ${heading}`}>Development starts with understanding the player.</h2>
             <div className={`mx-auto mt-6 max-w-3xl space-y-4 ${body}`}>
               <p>
-                Every player develops differently. TOF sports brings structure to that journey through
-                a coaching methodology built around the TOF Matrix.
+                Every tennis player develops differently. TOF sports brings structure to that journey
+                through a youth tennis methodology built around the TOF Matrix.
               </p>
               <p>
                 By connecting individual skills, clear learning objectives and practical training
@@ -143,8 +135,8 @@ const HomePage = () => {
                 to support their progression based on ability rather than age alone.
               </p>
               <p>
-                From individual coaches to national federations, TOF provides a shared framework for
-                consistent, purposeful player development.
+                From individual tennis coaches to national federations, TOF provides a shared
+                framework for consistent, purposeful tennis development.
               </p>
             </div>
           </motion.div>
@@ -172,8 +164,8 @@ const HomePage = () => {
             <p className={eyebrow}>From methodology to practice</p>
             <h2 className={`mt-4 ${heading}`}>Everything connected. One development system.</h2>
             <p className={`mt-6 ${body}`}>
-              TOF combines a structured development methodology with practical coaching resources and
-              digital tools.
+              TOF combines a structured tennis development methodology with practical coaching
+              resources and digital tools.
             </p>
           </motion.div>
           <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
@@ -241,11 +233,9 @@ const HomePage = () => {
 
       <section className="bg-tof-indigo py-12 md:py-14">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-3 text-lg font-semibold text-white md:text-xl">
-            Developed in the Netherlands. Built for coaches worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -287,14 +277,14 @@ const HomePage = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div {...fadeUp} className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm">
-              Where TOF is used
+              Youth tennis development
             </p>
             <h2 className="mt-4 font-heading text-3xl font-semibold tracking-tight text-white md:text-4xl lg:text-[2.75rem]">
-              Developed for the court.
+              Built for tennis. Ready to grow.
             </h2>
             <p className="mt-6 text-base leading-relaxed text-white/85 md:text-lg md:leading-8">
-              The TOF methodology supports structured development across tennis, padel and wheelchair
-              tennis, with dedicated resources adapted to each discipline.
+              The TOF methodology supports structured youth tennis development across Red, Orange and
+              Green tennis, with clear objectives, coaching formats and player pathways.
             </p>
           </motion.div>
           <div className="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
@@ -317,20 +307,20 @@ const HomePage = () => {
             <h2 className={`mt-4 ${heading}`}>Built by coaches. Designed for development.</h2>
             <div className={`mt-6 space-y-4 ${body}`}>
               <p>
-                TOF sports began with a simple belief: every player should have the opportunity to
-                develop through clear objectives, engaging activities and purposeful coaching.
+                TOF sports began with a simple belief: every tennis player should have the opportunity
+                to develop through clear objectives, engaging activities and purposeful coaching.
               </p>
               <p>
-                Developed through practical coaching experience in the Netherlands, TOF has grown into
-                a comprehensive methodology supported by physical coaching formats, educational
-                resources and digital technology.
+                Developed through practical tennis coaching experience in the Netherlands, TOF has
+                grown into a comprehensive youth tennis methodology supported by physical coaching
+                formats, educational resources and digital technology.
               </p>
               <p>
                 Today, TOF sports international is bringing this approach to coaches, clubs, academies
                 and federations around the world.
               </p>
               <p>
-                Our ambition is to make structured, skill-based player development more accessible,
+                Our ambition is to make structured, skill-based tennis development more accessible,
                 consistent and enjoyable.
               </p>
             </div>
@@ -346,8 +336,8 @@ const HomePage = () => {
           <p className={eyebrow}>Start coaching with purpose</p>
           <h2 className={`mt-4 ${heading}`}>Give every player a clear path to progress.</h2>
           <p className={`mt-6 ${body}`}>
-            Start coaching with a structured development methodology, practical resources and digital
-            tools designed for the court.
+            Start coaching with a structured tennis development methodology, practical resources and
+            digital tools designed for the court.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/coaches" className={indigoButton}>

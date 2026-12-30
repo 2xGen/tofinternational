@@ -2,9 +2,9 @@ import dynamic from 'next/dynamic';
 
 const ClubsPage = dynamic(() => import('@/views/ClubsPage'));
 
-const title = 'Tennis Club Management & Player Development Software | TOF Club';
+const title = 'Tennis Club Software for Youth Tennis Development | TOF Club';
 const description =
-  'Connect your coaching team with TOF Club. Centralise player data, manage coaches and groups, and track measurable player development across your club or academy.';
+  'Connect your tennis coaching team with TOF Club. Centralise player data, manage coaches and groups, and track measurable youth tennis development across your club or academy.';
 
 export const metadata = {
   title,

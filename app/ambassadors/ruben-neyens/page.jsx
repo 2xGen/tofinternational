@@ -5,7 +5,7 @@ const AmbassadorRubenPage = dynamic(() => import('@/views/AmbassadorRubenPage'))
 export const metadata = {
   title: 'Ruben Neyens — TOF Sports Ambassador',
   description:
-    'Meet Ruben Neyens, TOF Sports ambassador supporting international player development and purposeful coaching.',
+    'Meet Ruben Neyens, TOF Sports ambassador supporting international youth tennis development and purposeful tennis coaching.',
 };
 
 export default function Page() {

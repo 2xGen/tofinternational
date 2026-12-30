@@ -3,12 +3,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { START, GROW } from '@/data/pricing';
+import { START, GROW, LEAD } from '@/data/pricing';
 import { COACHES_SCREENSHOTS } from '@/data/coachesScreenshots';
-import {
-  ProductScreenshot,
-  ScreenshotTabs,
-} from '@/components/coaches/ProductScreenshot';
+import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import SportStrip from '@/components/SportStrip';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const eyebrowLight = 'text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm';
@@ -74,8 +73,6 @@ const workflow = [
   { n: '02', title: 'Develop', text: 'Find the right activities.' },
   { n: '03', title: 'Progress', text: 'Track mastered skills.' },
 ];
-
-const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
 
 const pricingIncludes = [
   'TOF Matrix & development methodology',
@@ -181,13 +178,13 @@ const CoachesPage = () => {
       <section ref={heroRef} className="relative overflow-hidden bg-white pb-12 pt-8 md:pb-16 md:pt-10">
         <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
           <div>
-            <p className={eyebrow}>TOF COACH · INDIVIDUAL COACHING LICENCE</p>
+            <p className={eyebrow}>TOF COACH · TENNIS COACHING LICENCE</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
-              Coach smarter. Develop better players.
+              Coach smarter. Develop better tennis players.
             </h1>
             <p className={`mt-6 ${body}`}>
-              The TOF Matrix, coaching videos and player development tools — all in one digital
-              coaching platform.
+              The TOF Matrix, tennis coaching videos and player development tools — all in one
+              digital tennis coaching platform.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <CheckoutCta dataAttr="hero-primary" />
@@ -210,12 +207,9 @@ const CoachesPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed through practical coaching experience in the Netherlands. Built for coaches
-            worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -242,7 +236,7 @@ const CoachesPage = () => {
         </div>
       </SectionShell>
 
-      {/* 04 — Matrix & Swirl combined */}
+      {/* 04 — Matrix & Swirl */}
       <SectionShell id="product" tone="white">
         <div className="mx-auto max-w-3xl text-center">
           <p className={eyebrow}>THE TOF MATRIX & SWIRL</p>
@@ -271,27 +265,17 @@ const CoachesPage = () => {
               Discover the TOF methodology →
             </a>
             <div className="mt-6">
-              <ProductScreenshot asset={COACHES_SCREENSHOTS.matrix} caption="The TOF Matrix" />
+              <ProductScreenshot
+                asset={COACHES_SCREENSHOTS.listView}
+                caption="Structured list view"
+              />
             </div>
           </div>
 
           <div>
-            <ScreenshotTabs
-              initialId="swirl"
-              tabs={[
-                {
-                  id: 'swirl',
-                  label: 'Interactive Swirl',
-                  asset: COACHES_SCREENSHOTS.swirl,
-                  caption: 'Interactive TOF Swirl',
-                },
-                {
-                  id: 'list',
-                  label: 'Structured list view',
-                  asset: COACHES_SCREENSHOTS.listView,
-                  caption: 'Structured list view',
-                },
-              ]}
+            <ProductScreenshot
+              asset={COACHES_SCREENSHOTS.swirl}
+              caption="Interactive TOF Swirl"
             />
             <a href="#pricing" className={`${textLink} mt-4`} data-cta="swirl-explore">
               Explore the TOF platform →
@@ -392,35 +376,14 @@ const CoachesPage = () => {
         </div>
       </SectionShell>
 
-      {/* 08 — Sports strip */}
-      <section id="sports" className="scroll-mt-24 bg-[#F3F3F5] py-10 md:py-12">
-        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
-            One methodology. Three disciplines.
-          </h2>
-          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
-            Sport-specific learning objectives and coaching resources.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            {sports.map((sport) => (
-              <div
-                key={sport}
-                className="inline-flex items-center gap-2 bg-white px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
-              >
-                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
-                {sport}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SportStrip tone="muted" />
 
       {/* 09 — Ambassador */}
       <SectionShell id="ambassador" tone="white" className="!py-10 md:!py-12">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
           <div className="relative h-28 w-28 shrink-0 overflow-hidden bg-[#F3F3F5] sm:h-32 sm:w-32">
             <Image
-              src="/portraits/ruben-neyens.png"
+              src="/portraits/ruben-neyens.jpg"
               alt="Ruben Neyens, TOF Sports Ambassador"
               fill
               className="object-cover object-top"
@@ -543,8 +506,16 @@ const CoachesPage = () => {
             Give every player a clear path to progress.
           </p>
           <CheckoutCta className={`${indigoButton} mt-6`} dataAttr="final-cta" />
-          <p className="mt-4 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
+          <PartnerLogos tone="dark" className="mt-4" logoClassName="h-11" />
+          <p className="mt-6 text-sm text-tof-indigo/70">
+            Looking for club or federation solutions?{' '}
+            <a href={GROW.href} className="font-semibold text-tof-indigo underline underline-offset-2">
+              TOF Club
+            </a>
+            {' · '}
+            <a href={LEAD.href} className="font-semibold text-tof-indigo underline underline-offset-2">
+              TOF Federation
+            </a>
           </p>
         </div>
       </section>

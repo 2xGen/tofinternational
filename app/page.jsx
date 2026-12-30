@@ -6,16 +6,18 @@ const HomePage = MAINTENANCE_MODE
   ? null
   : dynamic(() => import('@/views/HomePage'));
 
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
+
 export const metadata = MAINTENANCE_MODE
   ? {
       title: 'TOF Sports International',
       description:
-        'Practical tools, structured development methods and engaging activities for tennis and padel coaches, clubs and academies.',
+        'Youth tennis development tools, structured tennis methodology and practical coaching resources for tennis coaches, clubs and federations.',
     }
   : {
-      title: 'TOF sports international — Structured development. Engaging coaching.',
+      title: 'Youth Tennis Development Methodology | TOF Sports',
       description:
-        'TOF Sports brings structure to player development through a proven coaching methodology, clear learning objectives and practical training tools.',
+        'TOF Sports supports youth tennis development with a structured tennis methodology, practical coaching videos and digital tools for tennis coaches, clubs and federations.',
     };
 
 export default function Page() {
@@ -23,5 +25,33 @@ export default function Page() {
     return <MaintenancePage />;
   }
 
-  return <HomePage />;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'TOF Sports International',
+        url: BASE_URL,
+        description:
+          'Youth tennis development methodology, tennis coaching videos and digital tools for tennis coaches, clubs and federations.',
+      },
+      {
+        '@type': 'WebSite',
+        name: 'TOF Sports',
+        url: BASE_URL,
+        description:
+          'Structured youth tennis development, tennis coaching methodology and practical tennis coaching resources.',
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <HomePage />
+    </>
+  );
 }

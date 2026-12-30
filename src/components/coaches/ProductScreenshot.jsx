@@ -22,7 +22,7 @@ const Placeholder = ({ label, filename, folder = 'coaches' }) => (
     <p className="font-heading text-lg font-semibold text-tof-indigo md:text-xl">{label}</p>
     {isDev ? (
       <p className="max-w-sm text-sm text-tof-indigo/55">
-        Horizontal desktop screenshot placeholder
+        Horizontal screenshot placeholder
         {filename ? (
           <>
             {' '}
@@ -54,6 +54,8 @@ export const ProductScreenshot = ({
   const alt = asset?.alt || caption || 'TOF Sports platform screenshot';
   const label = asset?.label || caption || 'Product screenshot';
   const folder = asset?.folder || 'coaches';
+  const imgWidth = asset?.width || 1024;
+  const imgHeight = asset?.height || 442;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -70,13 +72,14 @@ export const ProductScreenshot = ({
   }, [open]);
 
   const body = src ? (
-    <div className="relative aspect-[16/10] w-full bg-[#F3F3F5]">
+    <div className="relative w-full bg-white">
       <Image
         src={src}
         alt={alt}
-        fill
+        width={imgWidth}
+        height={imgHeight}
         priority={priority}
-        className="object-cover object-top"
+        className="h-auto w-full object-contain"
         sizes="(max-width: 1024px) 100vw, 720px"
       />
     </div>
@@ -134,8 +137,15 @@ export const ProductScreenshot = ({
             <div className={frameShell}>
               <BrowserChrome />
               {src ? (
-                <div className="relative aspect-[16/10] w-full bg-[#F3F3F5]">
-                  <Image src={src} alt={alt} fill className="object-contain object-top" sizes="90vw" />
+                <div className="relative w-full bg-white">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={imgWidth}
+                    height={imgHeight}
+                    className="h-auto w-full object-contain"
+                    sizes="90vw"
+                  />
                 </div>
               ) : (
                 <Placeholder label={label} filename={asset?.filename} folder={folder} />

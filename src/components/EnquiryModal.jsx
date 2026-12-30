@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useId, useRef, useState } from 'react';
+import PartnerLogos from '@/components/PartnerLogos';
 
 const fieldClass =
   'h-12 w-full rounded-xl border border-tof-indigo/15 bg-[#F7F7F8] px-4 text-sm text-tof-indigo placeholder:text-tof-indigo/40 focus:border-tof-indigo focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-tof-yellow';
@@ -370,9 +371,7 @@ export default function EnquiryModal({
         </div>
 
         <div className="border-t border-tof-indigo/8 px-5 py-3 text-center sm:px-7">
-          <p className="text-xs font-semibold tracking-[0.16em] text-tof-indigo/50">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" logoClassName="h-9" />
         </div>
       </div>
     </div>

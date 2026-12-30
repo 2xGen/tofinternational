@@ -3,8 +3,8 @@ import { START } from '@/data/pricing';
 
 const CoachesPage = dynamic(() => import('@/views/CoachesPage'));
 
-const title = 'TOF Coach | Tennis Coaching App & Player Development Tools';
-const description = `Coach smarter with the TOF Matrix, coaching videos and player development tools — all in one digital coaching platform. Individual TOF coaching licence for ${START.priceLabel}.`;
+const title = 'Tennis Coaching App for Youth Tennis Development | TOF Coach';
+const description = `Coach smarter with the TOF Matrix, tennis coaching videos and player development tools — all in one digital tennis coaching platform. Individual tennis coaching licence for ${START.priceLabel}.`;
 
 export const metadata = {
   title,

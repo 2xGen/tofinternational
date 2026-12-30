@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { START } from '@/data/pricing';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 
 const footerLinkClass = 'text-sm text-white/80 transition-colors hover:text-tof-yellow';
 
@@ -28,10 +29,10 @@ const Footer = () => {
             <p className="mt-6 text-sm font-semibold tracking-wide text-white">
               TOF Sports International
             </p>
-            <p className="mt-2 text-sm text-white/70">Structured development. Engaging coaching.</p>
-            <p className="mt-4 text-sm text-white/70">
-              Official KNLTB Youth Partner. Developed in the Netherlands. Built for coaches
-              worldwide.
+            <p className="mt-2 text-sm text-white/70">Youth tennis development. Engaging coaching.</p>
+            <PartnerLogos align="start" className="mt-4" logoClassName="h-12" />
+            <p className="mt-3 text-sm text-white/70">
+              {PARTNER_TRUST_LINE}
             </p>
           </div>
 
@@ -147,9 +148,9 @@ const Footer = () => {
         </div>
 
         <div className="mt-12 border-t border-white/15 pt-6 text-center">
-          <p className="text-sm leading-relaxed text-white/70">
-            Official KNLTB Youth Partner. Professional, playful tools for modern tennis and padel
-            programmes.
+          <PartnerLogos logoClassName="h-10" />
+          <p className="mt-3 text-sm leading-relaxed text-white/70">
+            Professional, playful tools for youth tennis development and tennis coaching programmes.
           </p>
           <p className="mt-3 text-sm text-white/70">
             © TOF Sports 2018–2026. All rights reserved.

@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { LEAD, START, GROW } from '@/data/pricing';
 import { FEDERATIONS_SCREENSHOTS } from '@/data/federationsScreenshots';
-import {
-  ProductScreenshot,
-  ScreenshotTabs,
-} from '@/components/coaches/ProductScreenshot';
+import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 import EnquiryModal from '@/components/EnquiryModal';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import SportStrip from '@/components/SportStrip';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -93,7 +91,6 @@ const partnershipSteps = [
   },
 ];
 
-const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
 
 const ecosystemLayers = [
   { label: 'Federation', detail: 'National programme & insights' },
@@ -199,12 +196,12 @@ const FederationsPage = () => {
       <section ref={heroRef} className="relative overflow-hidden bg-white pb-12 pt-8 md:pb-16 md:pt-10">
         <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
           <div>
-            <p className={eyebrow}>TOF FEDERATION · FEDERATIONS & STRATEGIC PARTNERS</p>
+            <p className={eyebrow}>TOF FEDERATION · TENNIS FEDERATIONS</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
-              Your federation. Your brand. Your development ecosystem.
+              Your tennis federation. Your brand. Your development ecosystem.
             </h1>
             <p className={`mt-6 ${body}`}>
-              Implement the TOF development framework within your own fully customised digital
+              Implement the TOF tennis development framework within your own fully customised digital
               coaching environment.
             </p>
             <div className="mt-8">
@@ -227,11 +224,9 @@ const FederationsPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed in the Netherlands. Designed to support player development worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -282,94 +277,67 @@ const FederationsPage = () => {
 
       {/* 04 — White-label */}
       <SectionShell id="white-label" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>YOUR IDENTITY. YOUR PLATFORM.</p>
-            <h2 className={`mt-3 ${heading}`}>Powered by TOF. Built for your federation.</h2>
-            <p className={`mt-5 ${body}`}>
-              Deliver a digital coaching experience that reflects your federation&apos;s identity
-              while benefiting from the TOF development methodology.
-            </p>
-            <ul className="mt-5 space-y-2">
-              {whiteLabelBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ScreenshotTabs
-            initialId="dashboard"
-            tabs={[
-              {
-                id: 'dashboard',
-                label: 'Dashboard',
-                asset: FEDERATIONS_SCREENSHOTS.whiteLabelDashboard,
-                caption: 'White-label dashboard',
-              },
-              {
-                id: 'app',
-                label: 'App experience',
-                asset: FEDERATIONS_SCREENSHOTS.whiteLabelApp,
-                caption: 'White-label app',
-              },
-            ]}
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>YOUR IDENTITY. YOUR PLATFORM.</p>
+          <h2 className={`mt-3 ${heading}`}>Powered by TOF. Built for your federation.</h2>
+          <p className={`mt-5 ${body}`}>
+            Deliver a digital coaching experience that reflects your federation&apos;s identity
+            while benefiting from the TOF development methodology.
+          </p>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">
+          {whiteLabelBullets.map((item, i) => (
+            <article key={item} className="bg-white p-5 text-center md:p-6">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-tof-indigo md:text-base">{item}</p>
+            </article>
+          ))}
         </div>
       </SectionShell>
 
       {/* 05 — Localisation */}
       <SectionShell id="localisation" tone="white">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="order-2 lg:order-1">
-            <ProductScreenshot
-              asset={FEDERATIONS_SCREENSHOTS.localisation}
-              caption="Localised coaching experience"
-            />
-          </div>
-          <div className="order-1 lg:order-2">
-            <p className={eyebrow}>DESIGNED FOR YOUR COACHING CULTURE</p>
-            <h2 className={`mt-3 ${heading}`}>A global methodology. A local experience.</h2>
-            <p className={`mt-5 ${body}`}>
-              Adapt the TOF development framework to your language, coaching terminology, educational
-              resources and national development programme.
-            </p>
-            <ul className="mt-5 space-y-2">
-              {localisationBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>DESIGNED FOR YOUR COACHING CULTURE</p>
+          <h2 className={`mt-3 ${heading}`}>A global methodology. A local experience.</h2>
+          <p className={`mt-5 ${body}`}>
+            Adapt the TOF development framework to your language, coaching terminology, educational
+            resources and national development programme.
+          </p>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">
+          {localisationBullets.map((item, i) => (
+            <article key={item} className="bg-[#F3F3F5] p-5 text-center md:p-6">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-tof-indigo md:text-base">{item}</p>
+            </article>
+          ))}
         </div>
       </SectionShell>
 
       {/* 06 — National insights */}
       <SectionShell id="insights" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>FROM INDIVIDUAL PLAYERS TO NATIONAL PROGRAMMES</p>
-            <h2 className={`mt-3 ${heading}`}>Make development measurable at scale.</h2>
-            <p className={`mt-5 ${body}`}>
-              Connect participating clubs, coaches and players within a structured digital ecosystem,
-              providing greater visibility into development across your programme.
-            </p>
-            <ul className="mt-5 space-y-2">
-              {insightsBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ProductScreenshot
-            asset={FEDERATIONS_SCREENSHOTS.analytics}
-            caption="Programme-wide insights"
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>FROM INDIVIDUAL PLAYERS TO NATIONAL PROGRAMMES</p>
+          <h2 className={`mt-3 ${heading}`}>Make development measurable at scale.</h2>
+          <p className={`mt-5 ${body}`}>
+            Connect participating clubs, coaches and players within a structured digital ecosystem,
+            providing greater visibility into development across your programme.
+          </p>
+        </div>
+        <div className="mx-auto mt-8 grid max-w-5xl gap-3 md:grid-cols-3">
+          {insightsBullets.map((item, i) => (
+            <article key={item} className="bg-white p-5 text-center md:p-6">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-tof-indigo md:text-base">{item}</p>
+            </article>
+          ))}
         </div>
       </SectionShell>
 
@@ -400,28 +368,7 @@ const FederationsPage = () => {
         </div>
       </SectionShell>
 
-      {/* 08 — Sports */}
-      <section id="sports" className="scroll-mt-24 bg-[#F3F3F5] py-10 md:py-12">
-        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
-            One methodology. Multiple disciplines.
-          </h2>
-          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
-            Sport-specific development frameworks and coaching resources.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            {sports.map((sport) => (
-              <div
-                key={sport}
-                className="inline-flex items-center gap-2 bg-white px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
-              >
-                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
-                {sport}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SportStrip tone="muted" />
 
       {/* 09 — Partnership process */}
       <SectionShell id="partnership" tone="yellow">
@@ -463,9 +410,7 @@ const FederationsPage = () => {
             className="mt-7 inline-flex items-center justify-center rounded-full bg-tof-indigo px-7 py-3.5 text-base font-semibold text-tof-yellow transition hover:bg-tof-indigo/90"
             dataAttr="conversion-banner"
           />
-          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" className="mt-5" logoClassName="h-11" />
           <p className="mt-6 text-sm text-tof-indigo/70">
             Looking for club or coach solutions?{' '}
             <a href={GROW.href} className="font-semibold text-tof-indigo underline underline-offset-2">

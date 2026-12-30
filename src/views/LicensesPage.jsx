@@ -237,10 +237,10 @@ const LicensesPage = () => {
       <section className="bg-white py-16 md:py-24">
         <div className="container mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className={eyebrow}>Coach • club • federation</p>
-          <h1 className={`mt-4 ${heading}`}>One framework. Three ways to grow.</h1>
+          <h1 className={`mt-4 ${heading}`}>One tennis framework. Three ways to grow.</h1>
           <p className="mt-6 text-base leading-relaxed text-tof-indigo/80 md:text-lg md:leading-8">
-            From individual coaches to national federations, TOF sports international offers scalable
-            licensing solutions for tennis, padel and wheelchair tennis.
+            From individual tennis coaches to national federations, TOF sports international offers
+            scalable licensing solutions for youth tennis development and tennis coaching programmes.
           </p>
           <p className="mt-4 text-base leading-relaxed text-tof-indigo/80 md:text-lg md:leading-8">
             Whether you&apos;re looking for personal coaching tools, an organisation-wide platform or

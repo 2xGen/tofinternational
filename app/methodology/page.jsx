@@ -2,9 +2,9 @@ import dynamic from 'next/dynamic';
 
 const MethodologyPage = dynamic(() => import('@/views/MethodologyPage'));
 
-const title = 'TOF Methodology | Skill-Based Tennis & Player Development';
+const title = 'Youth Tennis Methodology | TOF Sports';
 const description =
-  'Discover the TOF methodology, a structured approach to player development connecting skill levels, learning objectives and purposeful coaching activities.';
+  'Discover the TOF youth tennis methodology, a structured approach to tennis development connecting skill levels, learning objectives and purposeful tennis coaching activities.';
 
 export const metadata = {
   title,

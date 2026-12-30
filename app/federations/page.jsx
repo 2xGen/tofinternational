@@ -3,9 +3,9 @@ import dynamic from 'next/dynamic';
 
 const FederationsPage = dynamic(() => import('@/views/FederationsPage'));
 
-const title = 'White-Label Tennis Federation & Player Development Platform | TOF';
+const title = 'White-Label Tennis Federation Development Platform | TOF';
 const description =
-  'Build your own white-label player development platform with TOF. Custom branding, localised coaching resources, dedicated environments and strategic implementation for sports federations.';
+  'Build your own white-label tennis development platform with TOF. Custom branding, localised tennis coaching resources, dedicated environments and strategic implementation for tennis federations.';
 
 export const metadata = {
   title,

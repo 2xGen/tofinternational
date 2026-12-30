@@ -13,8 +13,11 @@ import { ChevronDown } from 'lucide-react';
 
 /** Pre-masked pie frames with yellow border — rotate every 4s */
 const HERO_PIE_IMAGES = [
+  '/hero-pie-05.png',
   '/hero-pie.png',
+  '/hero-pie-06.png',
   '/hero-pie-02.png',
+  '/hero-pie-07.png',
   '/hero-pie-03.png',
   '/hero-pie-04.png',
 ];
@@ -116,7 +119,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm"
           >
-            Training • objectives • framework
+            Youth tennis • objectives • framework
           </motion.p>
 
           <motion.h1
@@ -125,7 +128,7 @@ const HeroSection = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 font-heading text-[1.65rem] font-semibold leading-[1.25] tracking-tight text-tof-indigo sm:text-3xl lg:text-[2.05rem] xl:text-[2.25rem]"
           >
-            Every player deserves a clear path to progress.
+            Every tennis player deserves a clear path to progress.
           </motion.h1>
 
           <motion.p
@@ -134,8 +137,9 @@ const HeroSection = () => {
             transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="mt-6 text-base leading-relaxed text-tof-indigo/80 md:text-lg md:leading-8"
           >
-            TOF Sports gives coaches a structured development methodology, practical coaching videos
-            and digital tools to help every player learn, improve and progress with purpose.
+            TOF Sports gives tennis coaches a structured development methodology, practical tennis
+            coaching videos and digital tools to help every player learn, improve and progress with
+            purpose.
           </motion.p>
 
           <motion.div

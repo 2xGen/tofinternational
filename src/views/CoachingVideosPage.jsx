@@ -14,6 +14,9 @@ import PhotoFrame from '@/components/about/PhotoFrame';
 import VideoCard from '@/components/coaching-videos/VideoCard';
 import VideoPlayerModal from '@/components/coaching-videos/VideoPlayerModal';
 import UnlockModal from '@/components/coaching-videos/UnlockModal';
+import PhasePathway from '@/components/coaching-videos/PhasePathway';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import { RED_TENNIS_PHASES, TENNIS_PHASE_NAMES } from '@/data/coachingTopics';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -200,7 +203,7 @@ const CoachingVideosPage = () => {
       <section ref={heroRef} className="relative overflow-hidden bg-white pb-10 pt-8 md:pb-14 md:pt-10">
         <div className="container mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-14 lg:px-8">
           <div>
-            <p className={eyebrow}>THE TOF COACHING VIDEO LIBRARY</p>
+            <p className={eyebrow}>THE TOF TENNIS COACHING VIDEO LIBRARY</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
               Tennis coaching videos for every stage of development.
             </h1>
@@ -239,12 +242,9 @@ const CoachingVideosPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed through practical coaching experience in the Netherlands. Built for coaches
-            worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -314,6 +314,12 @@ const CoachingVideosPage = () => {
             <VideoCard key={video.id} video={video} onSelect={onSelectVideo} />
           ))}
         </div>
+
+        <PhasePathway
+          key={filter}
+          stage={filter}
+          phases={filter === 'orange' || filter === 'green' ? TENNIS_PHASE_NAMES : RED_TENNIS_PHASES}
+        />
       </SectionShell>
 
       {/* 05 — Purpose */}
@@ -477,9 +483,7 @@ const CoachingVideosPage = () => {
             </a>
           </article>
 
-          <p className="mt-5 text-center text-xs font-semibold tracking-[0.16em] text-white/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos className="mt-5" logoClassName="h-11" />
           <p className="mt-4 text-center text-sm text-white/70">
             Coaching with a team?{' '}
             <a href={GROW.href} className="font-semibold text-tof-yellow underline underline-offset-2">
@@ -539,9 +543,7 @@ const CoachingVideosPage = () => {
               Explore TOF Coach →
             </a>
           </div>
-          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" className="mt-5" logoClassName="h-11" />
         </div>
       </section>
 

@@ -52,9 +52,8 @@ export const ABOUT_IMAGES = {
   }),
   ruben: aboutImg({
     id: 'ruben',
-    filename: 'ruben-neyens.webp',
-    // Approved portrait already available
-    src: '/portraits/ruben-neyens.png',
+    filename: 'ruben-neyens.jpg',
+    src: '/portraits/ruben-neyens.jpg',
     alt: 'Ruben Neyens, TOF Sports Ambassador',
     label: 'Ruben Neyens',
     aspect: '1/1',

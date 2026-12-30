@@ -10,9 +10,9 @@ const CoachingVideosPage = dynamic(() => import('@/views/CoachingVideosPage'));
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
 
-const title = 'Tennis Coaching Videos & Junior Tennis Drills | TOF Sports';
+const title = 'Tennis Coaching Videos & Youth Tennis Drills | TOF Sports';
 const description =
-  'Explore free Red, Orange and Green tennis coaching videos, junior tennis drills and structured exercises. Unlock the full TOF coaching library for $120/year.';
+  'Explore free Red, Orange and Green tennis coaching videos, youth tennis drills and structured tennis exercises. Unlock the full TOF tennis coaching library for $120/year.';
 
 export const metadata = {
   title,

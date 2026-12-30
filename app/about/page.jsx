@@ -2,9 +2,9 @@ import dynamic from 'next/dynamic';
 
 const AboutPage = dynamic(() => import('@/views/AboutPage'));
 
-const title = 'About TOF Sports | Developing the Next Generation of Players';
+const title = 'About TOF Sports | Youth Tennis Development';
 const description =
-  'Discover the mission behind TOF Sports, an official KNLTB Youth Partner combining structured youth development, playful coaching and digital innovation.';
+  'Discover the mission behind TOF Sports: structured youth tennis development, playful tennis coaching and digital tools trusted by KNLTB and the Danish Tennis Federation.';
 
 export const metadata = {
   title,

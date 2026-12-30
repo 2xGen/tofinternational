@@ -2,9 +2,9 @@ import dynamic from 'next/dynamic';
 
 const PlatformPage = dynamic(() => import('@/views/PlatformPage'));
 
-const title = 'Tennis Coaching & Player Development Platform | TOF Sports';
+const title = 'Tennis Coaching Platform for Player Development | TOF Sports';
 const description =
-  'Explore the TOF coaching platform with interactive development objectives, instructional videos, player progress tracking, club management and advanced development insights.';
+  'Explore the TOF tennis coaching platform with interactive development objectives, tennis coaching videos, player progress tracking, club management and advanced tennis development insights.';
 
 export const metadata = {
   title,

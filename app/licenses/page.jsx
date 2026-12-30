@@ -3,9 +3,9 @@ import dynamic from 'next/dynamic';
 const LicensesPage = dynamic(() => import('@/views/LicensesPage'));
 
 export const metadata = {
-  title: 'Licenses — TOF sports international',
+  title: 'Tennis Coaching Licenses | TOF Sports',
   description:
-    'START, GROW and LEAD licenses for coaches, clubs, academies and national federations.',
+    'START, GROW and LEAD tennis licenses for tennis coaches, clubs, academies and national tennis federations.',
 };
 
 export default function Page() {

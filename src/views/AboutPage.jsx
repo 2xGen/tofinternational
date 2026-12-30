@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ABOUT_IMAGES, ABOUT_TEAM_MEMBERS } from '@/data/aboutImages';
 import PhotoFrame from '@/components/about/PhotoFrame';
+import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import SportStrip from '@/components/SportStrip';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -78,15 +80,13 @@ const expertise = [
   },
   {
     title: 'Sport-specific expertise',
-    text: 'Specialist knowledge across tennis, padel and wheelchair tennis.',
+    text: 'Specialist knowledge in tennis coaching and youth tennis development.',
   },
   {
     title: 'Digital innovation',
     text: 'Technology that makes structured development easier to implement.',
   },
 ];
-
-const sports = ['Tennis', 'Padel', 'Wheelchair tennis'];
 
 const SectionShell = ({ id, tone = 'white', children, className = '' }) => {
   const tones = {
@@ -153,14 +153,14 @@ const AboutPage = () => {
           <div>
             <p className={eyebrow}>ABOUT TOF SPORTS</p>
             <h1 className={`mt-4 ${heading} lg:text-[3rem] lg:leading-[1.1]`}>
-              Built for the next generation of players.
+              Built for the next generation of tennis players.
             </h1>
             <p className={`mt-6 ${body}`}>
-              We believe every young player deserves the opportunity to learn, enjoy sport and
-              develop at their own pace.
+              We believe every young tennis player deserves the opportunity to learn, enjoy the game
+              and develop at their own pace.
             </p>
             <p className={`mt-4 ${body}`}>
-              TOF brings coaching, structured development and playful learning together.
+              TOF brings tennis coaching, structured youth development and playful learning together.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="/methodology" className={yellowButton} data-cta="hero-methodology">
@@ -184,12 +184,9 @@ const AboutPage = () => {
       {/* 02 — Trust */}
       <section className="bg-tof-indigo py-8 md:py-10">
         <div className="container mx-auto max-w-4xl px-4 text-center sm:px-6">
-          <p className="text-xs font-semibold tracking-[0.18em] text-tof-yellow">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos logoClassName="h-14 md:h-16" />
           <p className="mt-2 text-base font-semibold text-white md:text-lg">
-            Developed through practical coaching experience in the Netherlands. Built for coaches
-            worldwide.
+            {PARTNER_TRUST_LINE}
           </p>
         </div>
       </section>
@@ -377,28 +374,7 @@ const AboutPage = () => {
         </div>
       </SectionShell>
 
-      {/* 09 — Sports */}
-      <section id="sports" className="scroll-mt-24 bg-white py-10 md:py-12">
-        <div className="container mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <h2 className="font-heading text-2xl font-semibold text-tof-indigo md:text-3xl">
-            One methodology. Three disciplines.
-          </h2>
-          <p className="mt-2 text-sm text-tof-indigo/70 md:text-base">
-            Making structured player development accessible across different racket sports.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:gap-4">
-            {sports.map((sport) => (
-              <div
-                key={sport}
-                className="inline-flex items-center gap-2 bg-[#F3F3F5] px-5 py-3 font-heading text-base font-semibold text-tof-indigo"
-              >
-                <Image src="/tennisbal.png" alt="" width={22} height={22} className="opacity-90" />
-                {sport}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <SportStrip />
 
       {/* 10 — Vision */}
       <SectionShell id="vision" tone="soft">
@@ -407,12 +383,12 @@ const AboutPage = () => {
             <p className={eyebrow}>THE FUTURE OF YOUTH DEVELOPMENT</p>
             <h2 className={`mt-3 ${heading}`}>One framework. A world of possibilities.</h2>
             <p className={`mt-5 ${body}`}>
-              Our ambition is to make structured, engaging player development accessible to coaches
+              Our ambition is to make structured, engaging tennis development accessible to coaches
               and young players around the world.
             </p>
             <p className={`mt-4 ${body}`}>
-              From a single coach to a national federation, TOF provides a shared foundation that can
-              adapt to different sports, languages and coaching cultures.
+              From a single tennis coach to a national federation, TOF provides a shared foundation
+              that can adapt to different languages and coaching cultures.
             </p>
           </div>
           <PhotoFrame
@@ -444,9 +420,7 @@ const AboutPage = () => {
               Discover our methodology →
             </a>
           </div>
-          <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-tof-indigo/55">
-            Official KNLTB Youth Partner
-          </p>
+          <PartnerLogos tone="dark" className="mt-5" logoClassName="h-11" />
         </div>
       </section>
     </div>
