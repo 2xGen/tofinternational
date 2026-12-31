@@ -7,6 +7,7 @@ import { ABOUT_IMAGES, ABOUT_TEAM_MEMBERS } from '@/data/aboutImages';
 import PhotoFrame from '@/components/about/PhotoFrame';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -172,10 +173,9 @@ const AboutPage = () => {
             </div>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <PhotoFrame
-              asset={ABOUT_IMAGES.hero}
-              caption="Youth development — young players on court"
-              priority
+            <HeroPhoto
+              src="/images/coaches/hero.jpg"
+              alt="Tennis coach with a group of young players on court"
             />
           </motion.div>
         </div>
@@ -209,7 +209,10 @@ const AboutPage = () => {
               Today, we are bringing that approach to coaches, clubs and federations worldwide.
             </p>
           </div>
-          <PhotoFrame asset={ABOUT_IMAGES.story} caption="The origins of TOF Sports" />
+          <HeroPhoto
+            src="/images/clubs/hero.jpg"
+            alt="Tennis coach leading a youth clinic on court"
+          />
         </div>
       </SectionShell>
 
@@ -306,29 +309,26 @@ const AboutPage = () => {
 
       {/* 07 — People behind TOF */}
       <SectionShell id="people" tone="white">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>BUILT BY COACHES. DEVELOPED THROUGH COLLABORATION.</p>
-            <h2 className={`mt-3 ${heading}`}>Different expertise. One shared mission.</h2>
-            <p className={`mt-5 ${body}`}>
-              TOF brings together practical coaching experience, sport-specific expertise and digital
-              innovation to support the next generation of players.
-            </p>
-            <div className="mt-6 space-y-3">
-              {expertise.map((item, i) => (
-                <article key={item.title} className="bg-[#F3F3F5] p-4 md:p-5">
-                  <p className="inline-flex min-w-[2.5rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-base font-semibold text-tof-yellow">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-1 font-heading text-lg font-semibold text-tof-indigo">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-          <PhotoFrame asset={ABOUT_IMAGES.team} caption="The people behind TOF Sports" />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>BUILT BY COACHES. DEVELOPED THROUGH COLLABORATION.</p>
+          <h2 className={`mt-3 ${heading}`}>Different expertise. One shared mission.</h2>
+          <p className={`mt-5 ${body}`}>
+            TOF brings together practical coaching experience, sport-specific expertise and digital
+            innovation to support the next generation of players.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:grid-cols-3">
+          {expertise.map((item, i) => (
+            <article key={item.title} className="bg-[#F3F3F5] p-6 text-center md:p-7">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-tof-indigo">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
         </div>
 
         {ABOUT_TEAM_MEMBERS.length > 0 ? (
@@ -391,9 +391,9 @@ const AboutPage = () => {
               that can adapt to different languages and coaching cultures.
             </p>
           </div>
-          <PhotoFrame
-            asset={ABOUT_IMAGES.vision}
-            caption="The international vision of TOF Sports"
+          <HeroPhoto
+            src="/images/federations/hero.jpg"
+            alt="Coaches and players gathered on court at a regional tennis conference"
           />
         </div>
       </SectionShell>

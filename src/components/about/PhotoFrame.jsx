@@ -30,6 +30,8 @@ export default function PhotoFrame({
   const folder = asset?.basePath || `images/${asset?.folder || 'about'}`;
   const aspect = aspectClass[asset?.aspect] || aspectClass['16/10'];
 
+  if (!src) return null;
+
   return (
     <figure className={className}>
       <div

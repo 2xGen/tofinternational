@@ -4,13 +4,15 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { START, GROW, LEAD } from '@/data/pricing';
-import { PLATFORM_SCREENSHOTS } from '@/data/platformScreenshots';
+import { COACHES_SCREENSHOTS } from '@/data/coachesScreenshots';
+import { CLUBS_SCREENSHOTS } from '@/data/clubsScreenshots';
 import {
   ProductScreenshot,
   ScreenshotTabs,
 } from '@/components/coaches/ProductScreenshot';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -229,10 +231,9 @@ const PlatformPage = () => {
             </div>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <ProductScreenshot
-              asset={PLATFORM_SCREENSHOTS.hero}
-              caption="TOF Platform — Dashboard overview"
-              priority
+            <HeroPhoto
+              src="/images/platform/hero.jpg"
+              alt="Tennis coach serving during a demonstration watched by players and coaches"
             />
           </motion.div>
         </div>
@@ -305,13 +306,13 @@ const PlatformPage = () => {
               {
                 id: 'swirl',
                 label: 'Interactive Swirl',
-                asset: PLATFORM_SCREENSHOTS.swirl,
+                asset: COACHES_SCREENSHOTS.swirl,
                 caption: 'Interactive TOF Swirl',
               },
               {
                 id: 'list',
                 label: 'Structured list view',
-                asset: PLATFORM_SCREENSHOTS.listView,
+                asset: COACHES_SCREENSHOTS.listView,
                 caption: 'Structured development list view',
               },
             ]}
@@ -323,22 +324,9 @@ const PlatformPage = () => {
       <SectionShell id="videos" tone="soft">
         <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="order-2 lg:order-1">
-            <ScreenshotTabs
-              initialId="library"
-              tabs={[
-                {
-                  id: 'library',
-                  label: 'Video library',
-                  asset: PLATFORM_SCREENSHOTS.videoLibrary,
-                  caption: 'Coaching video library',
-                },
-                {
-                  id: 'video',
-                  label: 'Instructional video',
-                  asset: PLATFORM_SCREENSHOTS.coachingVideo,
-                  caption: 'Instructional video and connected learning objective',
-                },
-              ]}
+            <ProductScreenshot
+              asset={COACHES_SCREENSHOTS.videoLibrary}
+              caption="Coaching video library"
             />
           </div>
           <div className="order-1 lg:order-2">
@@ -384,28 +372,9 @@ const PlatformPage = () => {
               ))}
             </ul>
           </div>
-          <ScreenshotTabs
-            initialId="development"
-            tabs={[
-              {
-                id: 'development',
-                label: 'Player development',
-                asset: PLATFORM_SCREENSHOTS.playerDevelopment,
-                caption: 'Player development',
-              },
-              {
-                id: 'mastered',
-                label: 'Mastered levels',
-                asset: PLATFORM_SCREENSHOTS.masteredLevels,
-                caption: 'Mastered levels',
-              },
-              {
-                id: 'advice',
-                label: 'Player advice',
-                asset: PLATFORM_SCREENSHOTS.playerAdvice,
-                caption: 'Player advice',
-              },
-            ]}
+          <ProductScreenshot
+            asset={COACHES_SCREENSHOTS.playerDevelopment}
+            caption="Player development"
           />
         </div>
       </SectionShell>
@@ -429,25 +398,25 @@ const PlatformPage = () => {
         </ul>
         <div className="mx-auto mt-10 max-w-5xl">
           <ScreenshotTabs
-            initialId="dashboard"
+            initialId="player"
             tabs={[
               {
-                id: 'dashboard',
-                label: 'Dashboard overview',
-                asset: PLATFORM_SCREENSHOTS.dashboard,
-                caption: 'Dashboard overview',
+                id: 'player',
+                label: 'Player insights',
+                asset: CLUBS_SCREENSHOTS.playerAnalytics,
+                caption: 'Player insights',
               },
               {
-                id: 'analytics',
-                label: 'Development analytics',
-                asset: PLATFORM_SCREENSHOTS.developmentAnalytics,
-                caption: 'Development analytics',
+                id: 'coach',
+                label: 'Coach insights',
+                asset: CLUBS_SCREENSHOTS.coachAnalytics,
+                caption: 'Coach insights',
               },
               {
-                id: 'progress',
-                label: 'Recent progress',
-                asset: PLATFORM_SCREENSHOTS.recentProgress,
-                caption: 'Recent progress',
+                id: 'club',
+                label: 'Club insights',
+                asset: CLUBS_SCREENSHOTS.clubAnalytics,
+                caption: 'Club insights',
               },
             ]}
           />
@@ -456,96 +425,66 @@ const PlatformPage = () => {
 
       {/* 08 — Organisation management */}
       <SectionShell id="management" tone="white">
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>BUILT FOR CONNECTED COACHING TEAMS</p>
-            <h2 className={`mt-3 ${heading}`}>Manage your entire coaching environment.</h2>
-            <p className={`mt-5 ${body}`}>
-              Bring coaches, players, training groups and clubs together within one structured
-              digital environment.
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {managementItems.map((item, i) => (
-                <article key={item.title} className="bg-[#F3F3F5] p-4">
-                  <p className="inline-flex min-w-[2.5rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-base font-semibold text-tof-yellow">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-1 font-heading text-base font-semibold text-tof-indigo">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-5 text-sm font-semibold text-tof-indigo/60">
-              Organisation management depends on your TOF licence. Full team environments are
-              available with TOF Club.
-            </p>
-            <a href={GROW.href} className={`${textLink} mt-4`}>
-              Explore TOF Club →
-            </a>
-          </div>
-          <ScreenshotTabs
-            initialId="players"
-            tabs={[
-              {
-                id: 'players',
-                label: 'Players',
-                asset: PLATFORM_SCREENSHOTS.playerManagement,
-                caption: 'Players',
-              },
-              {
-                id: 'coaches',
-                label: 'Coaches',
-                asset: PLATFORM_SCREENSHOTS.coachManagement,
-                caption: 'Coaches',
-              },
-              {
-                id: 'groups',
-                label: 'Groups',
-                asset: PLATFORM_SCREENSHOTS.groupManagement,
-                caption: 'Groups',
-              },
-              {
-                id: 'clubs',
-                label: 'Clubs',
-                asset: PLATFORM_SCREENSHOTS.clubManagement,
-                caption: 'Clubs',
-              },
-            ]}
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>BUILT FOR CONNECTED COACHING TEAMS</p>
+          <h2 className={`mt-3 ${heading}`}>Manage your entire coaching environment.</h2>
+          <p className={`mt-5 ${body}`}>
+            Bring coaches, players, training groups and clubs together within one structured
+            digital environment.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-6xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {managementItems.map((item, i) => (
+            <article key={item.title} className="bg-[#F3F3F5] p-5 md:p-6">
+              <p className="inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-2 font-heading text-lg font-semibold text-tof-indigo">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm font-semibold text-tof-indigo/60">
+          Organisation management depends on your TOF licence. Full team environments are
+          available with TOF Club.
+        </p>
+        <div className="mt-4 text-center">
+          <a href={GROW.href} className={textLink}>
+            Explore TOF Club →
+          </a>
         </div>
       </SectionShell>
 
       {/* 09 — Platform customisation */}
       <SectionShell id="customisation" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>YOUR ORGANISATION. YOUR DIGITAL ENVIRONMENT.</p>
-            <h2 className={`mt-3 ${heading}`}>Built around your identity.</h2>
-            <p className={`mt-5 ${body}`}>
-              For federations and strategic partners, the TOF platform can be adapted to support a
-              dedicated, localised development ecosystem.
-            </p>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              {customisationItems.map((item) => (
-                <article key={item.title} className="bg-white p-4">
-                  <h3 className="font-heading text-base font-semibold text-tof-indigo">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <p className="mt-5 text-sm font-semibold text-tof-indigo/60">
-              Customisation is available through strategic partnership arrangements.
-            </p>
-            <a href={LEAD.href} className={`${textLink} mt-4`}>
-              Explore TOF Federation →
-            </a>
-          </div>
-          <ProductScreenshot
-            asset={PLATFORM_SCREENSHOTS.whiteLabel}
-            caption="Customised white-label federation environment"
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>YOUR ORGANISATION. YOUR DIGITAL ENVIRONMENT.</p>
+          <h2 className={`mt-3 ${heading}`}>Built around your identity.</h2>
+          <p className={`mt-5 ${body}`}>
+            For federations and strategic partners, the TOF platform can be adapted to support a
+            dedicated, localised development ecosystem.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {customisationItems.map((item, i) => (
+            <article key={item.title} className="bg-white p-5 text-center md:p-6">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-tof-indigo">{item.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm font-semibold text-tof-indigo/60">
+          Customisation is available through strategic partnership arrangements.
+        </p>
+        <div className="mt-4 text-center">
+          <a href={LEAD.href} className={textLink}>
+            Explore TOF Federation →
+          </a>
         </div>
       </SectionShell>
 

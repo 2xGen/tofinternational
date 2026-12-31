@@ -1,25 +1,40 @@
-# Webshop Orders in Supabase
+# Supabase setup
 
-## 1) Create the table
-Run the SQL from `supabase/webshop_orders.sql` in Supabase SQL Editor.
+Project: Tof International  
+URL: `https://fgovudryivdnfwcpeopx.supabase.co`
 
-## 2) Set environment variables
-Add these to `.env.local` (and to Vercel Environment Variables for production):
+## Keys
 
-```env
-SUPABASE_URL=https://<your-project-ref>.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=<your-supabase-secret-key>
-SUPABASE_ORDERS_TABLE=webshop_orders
-```
+The app needs:
 
-Use a server-side secret key only (never expose it in browser/client code).
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY` (server only)
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 
-## Interest registrations
+No database password or JWT secret is required for the website.
 
-Run `supabase/interest_registrations.sql` in the Supabase SQL Editor.
-`POST /api/register-interest` inserts each form submission into `interest_registrations` with the server secret key. Row Level Security is on and the public key has no access, so submissions are only visible in the Supabase dashboard.
+Keep the secret key in `.env` / `.env.local` and in Vercel. Never expose it in client code.
 
-## 3) How it works
-- Checkout submits order data to `POST /api/save-order`.
-- The API route inserts the row into Supabase.
-- If save fails, checkout shows an error and does not complete the order flow.
+## 1) Create the tables
+
+Open Supabase → SQL Editor, paste `supabase/admin_schema.sql`, and run it.
+
+That file creates:
+
+- `interest_registrations`, `coach_checkout_requests` and `webshop_orders`
+- CRM: `crm_team_members`, `crm_users`, `crm_tasks`, `crm_reminders`
+- Facturen: `crm_invoices`, `crm_invoice_lines`, `crm_invoice_products`
+- Admin/voorraad: `admin_products`, `admin_stock`, `admin_stock_movements`, `admin_orders`, `admin_company`
+
+Row Level Security is on. The public key has no table access.
+
+## 2) Existing website routes
+
+- `POST /api/register-interest` writes to `interest_registrations`
+- `POST /api/coach-checkout` writes to `coach_checkout_requests`
+- `POST /api/save-order` writes to `webshop_orders`
+
+If `coach_checkout_requests` is not created yet, run `supabase/coach_checkout_requests.sql`.
+
+The intern CRM still uses local browser storage until those screens are connected to these tables.

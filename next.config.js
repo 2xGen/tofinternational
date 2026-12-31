@@ -9,6 +9,10 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'fgovudryivdnfwcpeopx.supabase.co',
+      },
+      {
+        protocol: 'https',
         hostname: 'toftennis.nl',
       },
       {

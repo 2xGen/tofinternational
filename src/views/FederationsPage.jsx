@@ -4,11 +4,10 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { LEAD, START, GROW } from '@/data/pricing';
-import { FEDERATIONS_SCREENSHOTS } from '@/data/federationsScreenshots';
-import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 import EnquiryModal from '@/components/EnquiryModal';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -212,10 +211,9 @@ const FederationsPage = () => {
             </p>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <ProductScreenshot
-              asset={FEDERATIONS_SCREENSHOTS.hero}
-              caption="Dedicated federation environment"
-              priority
+            <HeroPhoto
+              src="/images/federations/hero.jpg"
+              alt="Coaches and players gathered on court at a regional tennis conference"
             />
           </motion.div>
         </div>

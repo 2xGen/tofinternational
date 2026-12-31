@@ -15,9 +15,11 @@ import { ChevronDown } from 'lucide-react';
 const HERO_PIE_IMAGES = [
   '/hero-pie-05.png',
   '/hero-pie.png',
+  '/hero-pie-08.png',
   '/hero-pie-06.png',
   '/hero-pie-02.png',
   '/hero-pie-07.png',
+  '/hero-pie-09.png',
   '/hero-pie-03.png',
   '/hero-pie-04.png',
 ];

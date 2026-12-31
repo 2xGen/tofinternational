@@ -7,15 +7,14 @@ import { START, GROW } from '@/data/pricing';
 import {
   FREE_COACHING_VIDEOS,
   PREMIUM_LIBRARY_PREVIEWS,
-  COACHING_VIDEO_IMAGES,
   STAGE_COLORS,
 } from '@/data/coachingVideos';
-import PhotoFrame from '@/components/about/PhotoFrame';
 import VideoCard from '@/components/coaching-videos/VideoCard';
 import VideoPlayerModal from '@/components/coaching-videos/VideoPlayerModal';
 import UnlockModal from '@/components/coaching-videos/UnlockModal';
 import PhasePathway from '@/components/coaching-videos/PhasePathway';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
+import HeroPhoto from '@/components/HeroPhoto';
 import { RED_TENNIS_PHASES, TENNIS_PHASE_NAMES } from '@/data/coachingTopics';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
@@ -221,20 +220,10 @@ const CoachingVideosPage = () => {
             </div>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <div className="relative">
-              <PhotoFrame
-                asset={COACHING_VIDEO_IMAGES.hero}
-                caption="Practical tennis coaching videos"
-                priority
-              />
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-tof-yellow text-tof-indigo shadow-lg">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                    <path d="M8 5.14v13.72L19 12 8 5.14Z" />
-                  </svg>
-                </span>
-              </div>
-            </div>
+            <HeroPhoto
+              src="/images/coaching-videos/hero.jpg"
+              alt="Tennis coach demonstrating a shot with a young player on court"
+            />
           </motion.div>
         </div>
       </section>
@@ -324,40 +313,36 @@ const CoachingVideosPage = () => {
 
       {/* 05 — Purpose */}
       <SectionShell id="purpose" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>CONNECTED TO THE TOF METHODOLOGY</p>
-            <h2 className={`mt-3 ${heading}`}>The right exercise for the right development objective.</h2>
-            <p className={`mt-5 ${body}`}>
-              Great coaching is about more than finding new tennis drills. Every player has different
-              abilities, learning needs and development objectives.
-            </p>
-            <p className={`mt-4 ${body}`}>
-              The TOF video library connects practical coaching activities to a structured
-              development framework, helping coaches choose exercises that support what their
-              players need to learn next.
-            </p>
-            <div className="mt-6 space-y-3">
-              {purposeSteps.map((step, i) => (
-                <article key={step.title} className="bg-white p-4 md:p-5">
-                  <p className="inline-flex min-w-[2.5rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-base font-semibold text-tof-yellow">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-2 font-heading text-lg font-semibold text-tof-indigo">
-                    {step.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tof-indigo/75">{step.text}</p>
-                </article>
-              ))}
-            </div>
-            <a href="/methodology" className={`${textLink} mt-6`}>
-              Discover the TOF methodology →
-            </a>
-          </div>
-          <PhotoFrame
-            asset={COACHING_VIDEO_IMAGES.connectedObjective}
-            caption="Learning objective connected to coaching video"
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>CONNECTED TO THE TOF METHODOLOGY</p>
+          <h2 className={`mt-3 ${heading}`}>The right exercise for the right development objective.</h2>
+          <p className={`mt-5 ${body}`}>
+            Great coaching is about more than finding new tennis drills. Every player has different
+            abilities, learning needs and development objectives.
+          </p>
+          <p className={`mt-4 ${body}`}>
+            The TOF video library connects practical coaching activities to a structured
+            development framework, helping coaches choose exercises that support what their
+            players need to learn next.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:grid-cols-3">
+          {purposeSteps.map((step, i) => (
+            <article key={step.title} className="bg-white p-6 text-center md:p-7">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-tof-indigo">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-tof-indigo/75">{step.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a href="/methodology" className={textLink}>
+            Discover the TOF methodology →
+          </a>
         </div>
       </SectionShell>
 
@@ -400,35 +385,31 @@ const CoachingVideosPage = () => {
 
       {/* 07 — Toolkit */}
       <SectionShell id="toolkit" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>YOUR COMPLETE DIGITAL COACHING TOOLKIT</p>
-            <h2 className={`mt-3 ${heading}`}>Everything you need to coach with purpose.</h2>
-            <p className={`mt-5 ${body}`}>
-              The coaching video library is part of the wider TOF platform, connecting instructional
-              content with the TOF Matrix, interactive Swirl and individual player development.
-            </p>
-            <div className="mt-6 space-y-3">
-              {toolkit.map((item, i) => (
-                <article key={item.title} className="bg-white p-4 md:p-5">
-                  <p className="inline-flex min-w-[2.5rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-base font-semibold text-tof-yellow">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3 className="mt-2 font-heading text-lg font-semibold text-tof-indigo">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
-                </article>
-              ))}
-            </div>
-            <a href="/platform" className={`${textLink} mt-6`}>
-              Explore the TOF platform →
-            </a>
-          </div>
-          <PhotoFrame
-            asset={COACHING_VIDEO_IMAGES.appLibrary}
-            caption="TOF app coaching video library"
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>YOUR COMPLETE DIGITAL COACHING TOOLKIT</p>
+          <h2 className={`mt-3 ${heading}`}>Everything you need to coach with purpose.</h2>
+          <p className={`mt-5 ${body}`}>
+            The coaching video library is part of the wider TOF platform, connecting instructional
+            content with the TOF Matrix, interactive Swirl and individual player development.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:grid-cols-3">
+          {toolkit.map((item, i) => (
+            <article key={item.title} className="bg-white p-6 text-center md:p-7">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 className="mt-3 font-heading text-lg font-semibold text-tof-indigo">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-tof-indigo/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 text-center">
+          <a href="/platform" className={textLink}>
+            Explore the TOF platform →
+          </a>
         </div>
       </SectionShell>
 
@@ -537,7 +518,7 @@ const CoachingVideosPage = () => {
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={START.checkoutHref} className={indigoButton} data-cta="final-checkout">
-              Get started — $120/year
+              Get early access — $120/year
             </a>
             <a href={START.href} className={outlineButton} data-cta="final-coach">
               Explore TOF Coach →

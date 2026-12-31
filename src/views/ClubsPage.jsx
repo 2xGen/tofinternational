@@ -13,6 +13,7 @@ import {
 import EnquiryModal from '@/components/EnquiryModal';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -247,10 +248,9 @@ const ClubsPage = () => {
             <p className="mt-4 text-sm font-semibold text-tof-indigo/60">{GROW.priceLabel}.</p>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <ProductScreenshot
-              asset={CLUBS_SCREENSHOTS.hero}
-              caption="TOF Club dashboard"
-              priority
+            <HeroPhoto
+              src="/images/clubs/hero.jpg"
+              alt="Tennis coach leading a youth clinic on court"
             />
           </motion.div>
         </div>

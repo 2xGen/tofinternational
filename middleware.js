@@ -13,6 +13,7 @@ const publicPaths = [
   '/licenses',
   '/about',
   '/contact',
+  '/checkout',
   '/federations',
   '/federation',
   '/ambassadors/ruben-neyens',

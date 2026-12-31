@@ -71,6 +71,8 @@ export const ProductScreenshot = ({
     };
   }, [open]);
 
+  if (!src) return null;
+
   const body = src ? (
     <div className="relative w-full bg-white">
       <Image
@@ -160,8 +162,14 @@ export const ProductScreenshot = ({
 
 /** Tabbed screenshot switcher for Swirl / list view etc. */
 export const ScreenshotTabs = ({ tabs, initialId, className = '' }) => {
-  const [active, setActive] = useState(initialId || tabs[0]?.id);
-  const current = tabs.find((t) => t.id === active) || tabs[0];
+  const visibleTabs = tabs.filter((tab) => tab.asset?.src);
+  const fallbackId = visibleTabs.some((tab) => tab.id === initialId)
+    ? initialId
+    : visibleTabs[0]?.id;
+  const [active, setActive] = useState(fallbackId);
+  const current = visibleTabs.find((t) => t.id === active) || visibleTabs[0];
+
+  if (!visibleTabs.length) return null;
 
   return (
     <div className={className}>
@@ -170,7 +178,7 @@ export const ScreenshotTabs = ({ tabs, initialId, className = '' }) => {
         role="tablist"
         aria-label="Platform views"
       >
-        {tabs.map((tab) => {
+        {visibleTabs.map((tab) => {
           const selected = tab.id === active;
           return (
             <button

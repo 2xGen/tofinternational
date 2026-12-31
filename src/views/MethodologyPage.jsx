@@ -4,10 +4,9 @@ import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { START, GROW, LEAD } from '@/data/pricing';
-import { METHODOLOGY_SCREENSHOTS } from '@/data/methodologyScreenshots';
-import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -226,10 +225,9 @@ const MethodologyPage = () => {
             </div>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <ProductScreenshot
-              asset={METHODOLOGY_SCREENSHOTS.hero}
-              caption="One framework. Individual journeys."
-              priority
+            <HeroPhoto
+              src="/images/methodology/hero.jpg"
+              alt="Young tennis players and coaches gathered on a clay court"
             />
           </motion.div>
         </div>
@@ -295,13 +293,7 @@ const MethodologyPage = () => {
             coaches a structured reference for every player&apos;s development journey.
           </p>
         </div>
-        <div className="mx-auto mt-10 max-w-4xl">
-          <ProductScreenshot
-            asset={METHODOLOGY_SCREENSHOTS.matrix}
-            caption="The TOF Matrix"
-          />
-        </div>
-        <div className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {matrixPillars.map((item, i) => (
             <article key={item.title} className="bg-[#F3F3F5] p-5 text-center md:p-6">
               <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
@@ -323,30 +315,26 @@ const MethodologyPage = () => {
 
       {/* 05 — Individual pathways */}
       <SectionShell id="pathway" tone="soft">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <p className={eyebrow}>STRUCTURE WITH ROOM TO GROW</p>
-            <h2 className={`mt-3 ${heading}`}>Development at the player&apos;s pace.</h2>
-            <p className={`mt-5 ${body}`}>
-              TOF builds on established youth tennis stages, including Red, Orange and Green, by
-              connecting progression to demonstrated abilities and clear learning objectives.
-            </p>
-            <p className={`mt-4 ${body}`}>
-              Players can develop at different speeds while working within a shared framework.
-            </p>
-            <ul className="mt-5 space-y-2">
-              {pathwayBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ProductScreenshot
-            asset={METHODOLOGY_SCREENSHOTS.pathway}
-            caption="Development at the player's pace"
-          />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className={eyebrow}>STRUCTURE WITH ROOM TO GROW</p>
+          <h2 className={`mt-3 ${heading}`}>Development at the player&apos;s pace.</h2>
+          <p className={`mt-5 ${body}`}>
+            TOF builds on established youth tennis stages, including Red, Orange and Green, by
+            connecting progression to demonstrated abilities and clear learning objectives.
+          </p>
+          <p className={`mt-4 ${body}`}>
+            Players can develop at different speeds while working within a shared framework.
+          </p>
+        </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-3 md:grid-cols-3">
+          {pathwayBullets.map((item, i) => (
+            <article key={item} className="bg-white p-6 text-center md:p-7">
+              <p className="mx-auto inline-flex min-w-[2.75rem] items-center justify-center bg-tof-indigo px-2 py-1 font-heading text-xl font-semibold text-tof-yellow">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <p className="mt-4 font-heading text-lg font-semibold text-tof-indigo">{item}</p>
+            </article>
+          ))}
         </div>
       </SectionShell>
 

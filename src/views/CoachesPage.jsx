@@ -8,6 +8,7 @@ import { COACHES_SCREENSHOTS } from '@/data/coachesScreenshots';
 import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const eyebrowLight = 'text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm';
@@ -195,10 +196,9 @@ const CoachesPage = () => {
             <p className="mt-4 text-sm font-semibold text-tof-indigo/60">{START.equivalentNote}</p>
           </div>
           <motion.div style={{ y: heroImageY }} className="relative will-change-transform">
-            <ProductScreenshot
-              asset={COACHES_SCREENSHOTS.hero}
-              caption="TOF Sports platform"
-              priority
+            <HeroPhoto
+              src="/images/coaches/hero.jpg"
+              alt="Tennis coach with a group of young players on court"
             />
           </motion.div>
         </div>

@@ -141,8 +141,10 @@ const Footer = () => {
 
             <h3 className="mb-3 mt-8 text-base font-semibold text-white">Company information</h3>
             <div className="space-y-1 text-sm text-white/80">
-              <p>KVK: 70507929</p>
-              <p>VAT: NL858349954B01</p>
+              <p>TOFSports B.V.</p>
+              <p>KVK: 42245814</p>
+              <p>VAT: NL870379434B01</p>
+              <p>IBAN: NL02BUNQ2223949584</p>
             </div>
           </div>
         </div>

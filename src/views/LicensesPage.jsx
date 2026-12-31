@@ -192,7 +192,7 @@ const planCards = [
       'Personal coaching account',
       'Continuous product updates',
     ],
-    cta: 'Get started — $120/year',
+    cta: 'Get early access — $120/year',
     href: '/coaches#pricing',
   },
   {
@@ -364,8 +364,8 @@ const LicensesPage = () => {
                 'Continuous product updates',
               ]}
             />
-            <a href="/coaches#pricing" className={`${yellowButton} mt-8`}>
-              Get started — $120/year
+            <a href="/checkout" className={`${yellowButton} mt-8`}>
+              Get early access — $120/year
             </a>
           </article>
 

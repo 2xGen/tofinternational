@@ -12,11 +12,11 @@ export const START = {
   periodLabel: '/ year',
   equivalentMonthly: '$10/month',
   equivalentNote: 'Equivalent to $10/month, billed annually.',
-  ctaLabel: 'Get started — $120/year',
-  ctaShort: 'Get started',
+  ctaLabel: 'Get early access — $120/year',
+  ctaShort: 'Get early access',
   href: '/coaches',
   /** Shared commercial CTA target until Stripe Checkout is live */
-  checkoutHref: '/contact?interest=start',
+  checkoutHref: '/checkout',
 };
 
 export const GROW = {

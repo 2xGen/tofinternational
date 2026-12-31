@@ -341,7 +341,7 @@ const HomePage = () => {
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/coaches" className={indigoButton}>
-              Get started — $120/year
+              Get early access — $120/year
             </a>
             <a href="/platform" className={outlineButton}>
               Explore the platform

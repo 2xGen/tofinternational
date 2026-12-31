@@ -6,10 +6,12 @@
 export const COACHES_SCREENSHOTS = {
   hero: {
     id: 'hero',
-    src: null,
-    filename: 'tof-hero.webp',
-    alt: 'TOF Sports platform — interactive coaching overview',
-    label: 'Hero · Interactive Swirl',
+    src: '/screenshots/coaches/tof-swirl.png',
+    filename: 'tof-swirl.png',
+    width: 1024,
+    height: 442,
+    alt: 'Interactive TOF Swirl in the coaching platform',
+    label: 'Interactive Swirl',
   },
   matrix: {
     id: 'matrix',
