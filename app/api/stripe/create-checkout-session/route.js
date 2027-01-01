@@ -62,17 +62,6 @@ export async function POST(request) {
     return NextResponse.json({ ok: true, url: session.url });
   } catch (error) {
     console.error('Stripe checkout session error:', error);
-    const message =
-      typeof error?.message === 'string' && error.message
-        ? error.message
-        : 'checkout_failed';
-    return NextResponse.json(
-      {
-        ok: false,
-        error: message,
-        type: typeof error?.type === 'string' ? error.type : undefined,
-      },
-      { status: 500 },
-    );
+    return NextResponse.json({ ok: false }, { status: 500 });
   }
 }
