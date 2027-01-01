@@ -10,7 +10,9 @@ const isValidPhone = (value) => value.replace(/[^\d+]/g, '').length >= 8;
 
 export async function POST(request) {
   try {
-    const priceId = process.env.STRIPE_PRICE_ID_TOF_COACH;
+    const priceId = String(process.env.STRIPE_PRICE_ID_TOF_COACH || '')
+      .trim()
+      .replace(/^["']|["']$/g, '');
     if (!process.env.STRIPE_SECRET_KEY || !priceId) {
       return NextResponse.json({ ok: false, error: 'Stripe is not configured' }, { status: 500 });
     }
@@ -64,6 +66,13 @@ export async function POST(request) {
       typeof error?.message === 'string' && error.message
         ? error.message
         : 'checkout_failed';
-    return NextResponse.json({ ok: false, error: message }, { status: 500 });
+    return NextResponse.json(
+      {
+        ok: false,
+        error: message,
+        type: typeof error?.type === 'string' ? error.type : undefined,
+      },
+      { status: 500 },
+    );
   }
 }

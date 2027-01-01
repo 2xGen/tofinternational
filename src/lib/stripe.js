@@ -1,11 +1,17 @@
 import Stripe from 'stripe';
 
 export function getStripe() {
-  const secret = process.env.STRIPE_SECRET_KEY;
+  const secret = String(process.env.STRIPE_SECRET_KEY || '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
   if (!secret) {
     throw new Error('STRIPE_SECRET_KEY is missing');
   }
-  return new Stripe(secret);
+  return new Stripe(secret, {
+    httpClient: Stripe.createFetchHttpClient(),
+    timeout: 20000,
+    maxNetworkRetries: 2,
+  });
 }
 
 export function getSiteUrl(request) {
