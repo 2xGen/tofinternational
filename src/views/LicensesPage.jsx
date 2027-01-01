@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import SubpageHero from '@/components/SubpageHero';
+import CheckMark from '@/components/CheckMark';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -164,12 +164,9 @@ const CheckList = ({ items, className = 'text-tof-indigo/80', onDark = false, co
             compact ? 'h-6 w-6' : 'h-8 w-8'
           } ${onDark ? 'bg-tof-yellow' : 'bg-white'}`}
         >
-          <Image
-            src="/icon-check.png"
-            alt=""
-            width={22}
-            height={22}
-            className={`${compact ? 'h-3.5 w-3.5' : 'h-5 w-5'} object-contain`}
+          <CheckMark
+            size={compact ? 14 : 18}
+            className="mt-0 text-tof-indigo"
           />
         </span>
         <span className={compact ? 'pt-0.5' : 'pt-1'}>{item}</span>

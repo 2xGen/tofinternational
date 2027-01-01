@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { START, GROW } from '@/data/pricing';
 import {
@@ -15,6 +14,7 @@ import UnlockModal from '@/components/coaching-videos/UnlockModal';
 import PhasePathway from '@/components/coaching-videos/PhasePathway';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import HeroPhoto from '@/components/HeroPhoto';
+import CheckMark from '@/components/CheckMark';
 import { RED_TENNIS_PHASES, TENNIS_PHASE_NAMES } from '@/data/coachingTopics';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
@@ -441,8 +441,8 @@ const CoachingVideosPage = () => {
             <h3 className="mt-7 font-heading text-base font-semibold text-tof-indigo">Included</h3>
             <ul className="mt-3 space-y-2">
               {pricingIncludes.map((item) => (
-                <li key={item} className="flex gap-2 text-sm text-tof-indigo/80">
-                  <Image src="/icon-check.png" alt="" width={16} height={16} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-2 text-sm text-tof-indigo/80">
+                  <CheckMark />
                   <span>{item}</span>
                 </li>
               ))}

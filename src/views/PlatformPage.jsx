@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { START, GROW, LEAD } from '@/data/pricing';
 import { COACHES_SCREENSHOTS } from '@/data/coachesScreenshots';
@@ -13,6 +12,7 @@ import {
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
 import HeroPhoto from '@/components/HeroPhoto';
+import CheckMark from '@/components/CheckMark';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const heading =
@@ -290,8 +290,8 @@ const PlatformPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {swirlBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -365,8 +365,8 @@ const PlatformPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {playerBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -391,7 +391,7 @@ const PlatformPage = () => {
         <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2">
           {analyticsBullets.map((item) => (
             <li key={item} className="flex items-center gap-2 text-sm font-semibold text-tof-indigo/80">
-              <Image src="/icon-check.png" alt="" width={16} height={16} />
+              <CheckMark className="mt-0 text-tof-indigo" />
               <span>{item}</span>
             </li>
           ))}

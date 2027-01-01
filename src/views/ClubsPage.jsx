@@ -13,6 +13,7 @@ import {
 import EnquiryModal from '@/components/EnquiryModal';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
+import CheckMark from '@/components/CheckMark';
 import HeroPhoto from '@/components/HeroPhoto';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
@@ -300,8 +301,8 @@ const ClubsPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {dashboardBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -333,8 +334,8 @@ const ClubsPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {sharedDataBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -425,8 +426,8 @@ const ClubsPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {methodologyBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}

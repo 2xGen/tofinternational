@@ -9,6 +9,7 @@ import { ProductScreenshot } from '@/components/coaches/ProductScreenshot';
 import PartnerLogos, { PARTNER_TRUST_LINE } from '@/components/PartnerLogos';
 import SportStrip from '@/components/SportStrip';
 import HeroPhoto from '@/components/HeroPhoto';
+import CheckMark from '@/components/CheckMark';
 
 const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-tof-indigo/70 sm:text-sm';
 const eyebrowLight = 'text-xs font-semibold tracking-[0.18em] text-tof-yellow sm:text-sm';
@@ -252,8 +253,8 @@ const CoachesPage = () => {
           <div>
             <ul className="space-y-2">
               {matrixBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -296,8 +297,8 @@ const CoachesPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {videoBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -336,8 +337,8 @@ const CoachesPage = () => {
             </p>
             <ul className="mt-5 space-y-2">
               {progressBullets.map((item) => (
-                <li key={item} className="flex gap-3 text-sm text-tof-indigo/80 md:text-base">
-                  <Image src="/icon-check.png" alt="" width={18} height={18} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-3 text-sm text-tof-indigo/80 md:text-base">
+                  <CheckMark size={18} />
                   <span>{item}</span>
                 </li>
               ))}
@@ -438,8 +439,8 @@ const CoachesPage = () => {
             </h3>
             <ul className="mt-3 space-y-2">
               {pricingIncludes.map((item) => (
-                <li key={item} className="flex gap-2 text-sm text-tof-indigo/80">
-                  <Image src="/icon-check.png" alt="" width={16} height={16} className="mt-0.5 shrink-0" />
+                <li key={item} className="flex items-start gap-2 text-sm text-tof-indigo/80">
+                  <CheckMark />
                   <span>{item}</span>
                 </li>
               ))}
