@@ -549,7 +549,7 @@ export default function AdminCrmInvoicesPage() {
               className="pointer-events-none absolute -right-6 -bottom-8 h-24 w-24 opacity-30"
             />
             <div className="relative grid gap-4 sm:grid-cols-5">
-              <p className="font-semibold">TOF Sports</p>
+              <p className="font-semibold">{TOF_COMPANY.name}</p>
               <div>
                 <p className="font-semibold">Adresgegevens</p>
                 <p className="mt-1 text-white/75">

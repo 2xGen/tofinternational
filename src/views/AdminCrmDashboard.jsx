@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { TEAM, USER_TYPES } from '@/data/crm';
 import { daysUntil, formatNlDate, todayIso } from '@/lib/crmStore';
@@ -20,6 +20,22 @@ export default function AdminCrmDashboard() {
     organisatie: '',
     type: 'coach',
   });
+  const [waitingPaid, setWaitingPaid] = useState(0);
+
+  useEffect(() => {
+    fetch('/api/admin-crm/paid-accounts')
+      .then((response) => response.json())
+      .then((payload) => {
+        if (!payload?.ok) return;
+        const waiting = (payload.accounts || []).filter(
+          (account) =>
+            (account.paymentStatus === 'paid' || account.stripeSessionId) &&
+            account.appAccess !== 'toegang_gegeven'
+        ).length;
+        setWaitingPaid(waiting);
+      })
+      .catch(() => {});
+  }, []);
 
   const myTasks = useMemo(
     () => data.tasks.filter((t) => t.datum === today && t.eigenaar === member.id),
@@ -57,18 +73,30 @@ export default function AdminCrmDashboard() {
         gekoppeld.
       </p>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {[
           { label: 'Nieuwe aanmeldingen', value: newSignups.length },
           { label: 'Taken vandaag', value: myTasks.filter((t) => !t.klaar).length },
           { label: 'Herinneringen vandaag', value: myReminders.length },
           { label: 'Nog geen contact', value: noContact },
-        ].map((card) => (
-          <article key={card.label} className="bg-white p-5">
-            <p className="text-xs font-semibold tracking-[0.14em] text-tof-indigo/50">{card.label}</p>
-            <p className="mt-2 font-heading text-3xl font-semibold text-tof-indigo">{card.value}</p>
-          </article>
-        ))}
+          { label: 'Betaald, nog matchen', value: waitingPaid, href: '/admin-crm/betaald' },
+        ].map((card) => {
+          const content = (
+            <>
+              <p className="text-xs font-semibold tracking-[0.14em] text-tof-indigo/50">{card.label}</p>
+              <p className="mt-2 font-heading text-3xl font-semibold text-tof-indigo">{card.value}</p>
+            </>
+          );
+          return card.href ? (
+            <Link key={card.label} href={card.href} className="bg-white p-5">
+              {content}
+            </Link>
+          ) : (
+            <article key={card.label} className="bg-white p-5">
+              {content}
+            </article>
+          );
+        })}
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">

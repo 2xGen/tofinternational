@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { TEAM, USER_STATUSES, USER_TYPES } from '@/data/crm';
 import { daysUntil } from '@/lib/crmStore';
@@ -14,6 +14,7 @@ export default function AdminCrmUsersPage() {
   const { member, data, addUser } = useCrm();
   const [statusFilter, setStatusFilter] = useState('all');
   const [query, setQuery] = useState('');
+  const [paidAccounts, setPaidAccounts] = useState([]);
   const [form, setForm] = useState({
     naam: '',
     email: '',
@@ -37,6 +38,17 @@ export default function AdminCrmUsersPage() {
     });
   }, [data.users, query, statusFilter]);
 
+  useEffect(() => {
+    fetch('/api/admin-crm/paid-accounts')
+      .then((response) => response.json())
+      .then((payload) => {
+        if (payload?.ok) {
+          setPaidAccounts(payload.accounts || []);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const onAdd = (e) => {
     e.preventDefault();
     addUser(form);
@@ -58,6 +70,56 @@ export default function AdminCrmUsersPage() {
       <p className="mt-2 text-sm text-tof-indigo/70">
         Voeg contacten toe en volg de status van coaches, clubs en federaties.
       </p>
+
+      <section className="mt-6 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-heading text-xl font-semibold text-tof-indigo">Betaalde TOF Coach accounts</h2>
+            <p className="mt-1 text-sm text-tof-indigo/60">
+              {paidAccounts.length} checkout-account(s). Match het e-mailadres met de app-registratie.
+            </p>
+          </div>
+          <Link
+            href="/admin-crm/betaald"
+            className="rounded-full bg-tof-indigo px-4 py-2 text-sm font-semibold text-tof-yellow"
+          >
+            Open betaallijst
+          </Link>
+        </div>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead>
+              <tr className="border-b border-tof-indigo/10 text-tof-indigo/55">
+                <th className="py-2 pr-3 font-semibold">Naam</th>
+                <th className="py-2 pr-3 font-semibold">E-mail</th>
+                <th className="py-2 pr-3 font-semibold">Telefoon</th>
+                <th className="py-2 pr-3 font-semibold">Betaling</th>
+                <th className="py-2 font-semibold">App-toegang</th>
+              </tr>
+            </thead>
+            <tbody>
+              {paidAccounts.slice(0, 8).map((account) => (
+                <tr key={account.id} className="border-b border-tof-indigo/8">
+                  <td className="py-3 pr-3 font-semibold text-tof-indigo">{account.name}</td>
+                  <td className="py-3 pr-3">{account.email}</td>
+                  <td className="py-3 pr-3">{account.phone || '—'}</td>
+                  <td className="py-3 pr-3">
+                    {account.paymentStatus === 'paid' || account.stripeSessionId
+                      ? account.priceLabel || 'Betaald'
+                      : 'Nog niet bevestigd'}
+                  </td>
+                  <td className="py-3">
+                    {account.appAccess === 'toegang_gegeven' ? 'Toegang gegeven' : 'Wacht op app-registratie'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {paidAccounts.length === 0 ? (
+            <p className="py-4 text-sm text-tof-indigo/60">Nog geen betaalde accounts.</p>
+          ) : null}
+        </div>
+      </section>
 
       <form onSubmit={onAdd} className="mt-6 grid gap-3 bg-white p-5 sm:grid-cols-2 lg:grid-cols-3">
         <input className={field} placeholder="Naam *" value={form.naam} onChange={(e) => setForm((p) => ({ ...p, naam: e.target.value }))} required />

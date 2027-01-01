@@ -2,8 +2,8 @@
 export const PRIVACY = {
   heroTitle: { nl: 'Privacy Verklaring', en: 'Privacy Statement' },
   intro: {
-    nl: 'Om door TOF Sports diensten aan bezoekers beschikbaar te kunnen stellen, is het noodzakelijk dat wij in een aantal gevallen persoonsgegevens verwerken. TOF Sports respecteert de privacy van haar deelnemers en/of bezoekers en zorgt dat alle persoonsgegevens vertrouwelijk worden behandeld. In deze privacy verklaring wordt uitgelegd welke gegevens worden verwerkt, wat er met de gegevens wordt gedaan en welke rechten u heeft.',
-    en: 'To make TOF Sports services available to visitors, it is sometimes necessary for us to process personal data. TOF Sports respects the privacy of its participants and/or visitors and ensures that all personal data is treated confidentially. This privacy statement explains which data is processed, what is done with the data and what rights you have.',
+    nl: 'Deze website wordt beheerd door TOFSports B.V., M. van Nispenstraat 16, 3201 KC Spijkenisse, KVK 42245814, btw NL870379434B01. Om door TOF Sports diensten aan bezoekers beschikbaar te kunnen stellen, is het noodzakelijk dat wij in een aantal gevallen persoonsgegevens verwerken. TOF Sports respecteert de privacy van haar deelnemers en/of bezoekers en zorgt dat alle persoonsgegevens vertrouwelijk worden behandeld. In deze privacy verklaring wordt uitgelegd welke gegevens worden verwerkt, wat er met de gegevens wordt gedaan en welke rechten u heeft.',
+    en: 'This website is operated by TOFSports B.V., M. van Nispenstraat 16, 3201 KC Spijkenisse, The Netherlands, KVK 42245814, VAT NL870379434B01. To make TOF Sports services available to visitors, it is sometimes necessary for us to process personal data. TOF Sports respects the privacy of its participants and/or visitors and ensures that all personal data is treated confidentially. This privacy statement explains which data is processed, what is done with the data and what rights you have.',
   },
   weProcessTitle: {
     nl: 'Wij verwerken gegevens indien u:',
@@ -34,6 +34,13 @@ export const PRIVACY = {
         en: 'This concerns the data you provide yourself in order to receive, for example, a newsletter, including at least your name and email address.',
       },
     },
+    {
+      title: { nl: 'Een TOF Coach-licentie afsluit', en: 'Purchase a TOF Coach licence' },
+      body: {
+        nl: 'Bij checkout verwerken wij uw naam, e-mailadres en telefoonnummer. De betaling zelf loopt via Stripe. Wij slaan geen volledige kaartgegevens op. Na een geslaagde betaling gebruiken wij hetzelfde e-mailadres om uw betaling te koppelen aan uw account op tofsports.app en om u een bevestigingsmail te sturen.',
+        en: 'At checkout we process your name, email address and phone number. Payment itself is handled by Stripe. We do not store full card details. After a successful payment we use the same email address to match your payment to your account on tofsports.app and to send you a confirmation email.',
+      },
+    },
   ],
   purposeTitle: { nl: 'Doel van de verwerking', en: 'Purpose of the processing' },
   purposeItems: [
@@ -50,14 +57,18 @@ export const PRIVACY = {
       en: 'To provide information requested by you;',
     },
     {
-      nl: 'Het aanbieden van producten en diensten van TOF Sports of andere partijen waar TOF Sports mee samenwerkt.',
-      en: 'To offer products and services from TOF Sports or other parties that TOF Sports works with.',
+      nl: 'Het aanbieden van producten en diensten van TOF Sports of andere partijen waar TOF Sports mee samenwerkt;',
+      en: 'To offer products and services from TOF Sports or other parties that TOF Sports works with;',
+    },
+    {
+      nl: 'Het verwerken van betalingen, het versturen van bevestigingsmails en het activeren van een TOF Coach-licentie.',
+      en: 'To process payments, send confirmation emails and activate a TOF Coach licence.',
     },
   ],
   thirdPartiesTitle: { nl: 'Verstrekking aan derden', en: 'Disclosure to third parties' },
   thirdPartiesBody: {
-    nl: 'De door ons verzamelde gegevens zijn nodig in het kader van de hierboven beschreven doeleinden. Indien verstrekking van de gegevens aan derden nodig is voor het uitvoeren van de hiervoor genoemde doeleinden, stellen wij uw gegevens aan deze derden ter beschikking onder door TOF Sports opgestelde voorwaarden en in lijn met de daarvoor geldende wettelijke eisen en richtlijnen.',
-    en: 'The data we collect is needed for the purposes described above. If disclosure of the data to third parties is necessary to carry out the aforementioned purposes, we make your data available to these third parties under conditions drawn up by TOF Sports and in line with the applicable legal requirements and guidelines.',
+    nl: 'De door ons verzamelde gegevens zijn nodig in het kader van de hierboven beschreven doeleinden. Indien verstrekking van de gegevens aan derden nodig is voor het uitvoeren van de hiervoor genoemde doeleinden, stellen wij uw gegevens aan deze derden ter beschikking onder door TOF Sports opgestelde voorwaarden en in lijn met de daarvoor geldende wettelijke eisen en richtlijnen. Voor betalingen gebruiken wij Stripe. Voor het versturen van e-mail gebruiken wij Resend. Website- en checkoutgegevens worden opgeslagen bij onze hosting- en databasepartners.',
+    en: 'The data we collect is needed for the purposes described above. If disclosure of the data to third parties is necessary to carry out the aforementioned purposes, we make your data available to these third parties under conditions drawn up by TOF Sports and in line with the applicable legal requirements and guidelines. We use Stripe for payments and Resend to send email. Website and checkout data is stored with our hosting and database partners.',
   },
   retentionTitle: { nl: 'Bewaartermijn', en: 'Retention period' },
   retentionBody: {

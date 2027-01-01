@@ -330,15 +330,15 @@ export const createSeedInvoices = () => {
 };
 
 export const TOF_COMPANY = {
-  name: 'TOF Sports',
+  name: 'TOFSports B.V.',
   address: 'M. van Nispenstraat 16',
   postcode: '3201 KC',
   city: 'Spijkenisse',
   phone: '+31 6 13 25 25 59',
   email: 'info@tofsports.nl',
-  kvk: '70507929',
-  btw: 'NL858349954B01',
-  iban: 'NL56 KNAB 0257 0294 00',
+  kvk: '42245814',
+  btw: 'NL870379434B01',
+  iban: 'NL02BUNQ2223949584',
 };
 
 export const INVOICE_PRODUCTS = [

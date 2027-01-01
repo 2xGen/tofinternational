@@ -10,6 +10,7 @@ import { useCrm } from './CrmProvider';
 const nav = [
   { href: '/admin-crm', label: 'Dashboard' },
   { href: '/admin-crm/gebruikers', label: 'Gebruikers' },
+  { href: '/admin-crm/betaald', label: 'Betaalde accounts' },
   { href: '/admin-crm/taken', label: 'Taken & herinneringen' },
   { href: '/admin-crm/facturen', label: 'Facturen' },
   { href: '/admin-crm/voorraad', label: 'Voorraad' },

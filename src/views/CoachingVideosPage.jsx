@@ -518,7 +518,7 @@ const CoachingVideosPage = () => {
           </p>
           <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href={START.checkoutHref} className={indigoButton} data-cta="final-checkout">
-              Get early access — $120/year
+              Get started — $120/year
             </a>
             <a href={START.href} className={outlineButton} data-cta="final-coach">
               Explore TOF Coach →

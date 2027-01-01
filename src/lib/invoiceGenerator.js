@@ -3,15 +3,15 @@ import { formatPackageDetailLines } from '@/lib/packageOrderDetails';
 
 // Business details
 const BUSINESS_INFO = {
-  name: 'TOF Sports',
+  name: 'TOFSports B.V.',
   address: 'M. van Nispenstraat 16',
   postcode: '3201KC',
   city: 'Spijkenisse',
   phone: '06 13 25 25 59',
-  kvk: '70507929',
-  btw: 'NL858349954B01',
-  iban: 'NL56KNAB0257029400',
-  bic: 'KNABNL2H'
+  kvk: '42245814',
+  btw: 'NL870379434B01',
+  iban: 'NL02BUNQ2223949584',
+  bic: 'BUNQNL2A'
 };
 
 export const generateInvoice = (orderData) => {
@@ -31,7 +31,7 @@ export const generateInvoice = (orderData) => {
   doc.setFontSize(28);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(...orangeColor);
-  doc.text('TOF Sports', 20, yPos);
+  doc.text('TOFSports B.V.', 20, yPos);
   
   // Factuur label
   doc.setFontSize(28);

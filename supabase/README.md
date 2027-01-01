@@ -33,8 +33,12 @@ Row Level Security is on. The public key has no table access.
 
 - `POST /api/register-interest` writes to `interest_registrations`
 - `POST /api/coach-checkout` writes to `coach_checkout_requests`
+- Stripe checkout confirmation writes paid accounts to `coach_checkout_requests`
+- `GET/PATCH /api/admin-crm/paid-accounts` lists paid accounts for the intern CRM
 - `POST /api/save-order` writes to `webshop_orders`
 
 If `coach_checkout_requests` is not created yet, run `supabase/coach_checkout_requests.sql`.
+Then run `supabase/coach_paid_accounts.sql` so paid Stripe checkouts and app-access matching are stored.
 
 The intern CRM still uses local browser storage until those screens are connected to these tables.
+Paid TOF Coach accounts are read from `coach_checkout_requests` in `/admin-crm/betaald`.

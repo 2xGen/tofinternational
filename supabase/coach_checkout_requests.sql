@@ -1,5 +1,6 @@
--- Coach license checkout requests (no Stripe yet).
+-- Coach license checkout requests.
 -- Run in Supabase → SQL Editor.
+-- Existing projects should also run supabase/coach_paid_accounts.sql.
 
 create table if not exists public.coach_checkout_requests (
   id bigint generated always as identity primary key,
@@ -10,6 +11,11 @@ create table if not exists public.coach_checkout_requests (
   consent boolean not null default false,
   product text not null default 'TOF Coach',
   price_label text not null default '$120/year',
+  stripe_session_id text,
+  paid_at timestamptz,
+  payment_status text not null default 'pending',
+  app_access text not null default 'wacht_op_registratie',
+  app_access_updated_at timestamptz,
   constraint coach_checkout_requests_consent_check check (consent)
 );
 
