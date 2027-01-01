@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { START } from '@/data/pricing';
 import { getSiteUrl, getStripe } from '@/lib/stripe';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
 const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 const isValidPhone = (value) => value.replace(/[^\d+]/g, '').length >= 8;
 
@@ -57,6 +60,10 @@ export async function POST(request) {
     return NextResponse.json({ ok: true, url: session.url });
   } catch (error) {
     console.error('Stripe checkout session error:', error);
-    return NextResponse.json({ ok: false }, { status: 500 });
+    const message =
+      typeof error?.message === 'string' && error.message
+        ? error.message
+        : 'checkout_failed';
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

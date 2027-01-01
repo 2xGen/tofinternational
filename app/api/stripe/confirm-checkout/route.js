@@ -3,6 +3,9 @@ import { getStripe } from '@/lib/stripe';
 import { savePaidCheckout } from '@/lib/savePaidCheckout';
 import { sendPaymentSuccessEmail } from '@/lib/sendPaymentSuccessEmail';
 
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
 export async function GET(request) {
   try {
     const sessionId = new URL(request.url).searchParams.get('session_id');
