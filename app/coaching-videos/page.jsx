@@ -6,9 +6,11 @@ import {
   vimeoWatchUrl,
 } from '@/data/coachingVideos';
 
+import { getPublicSiteUrl } from '@/lib/siteUrl';
+
 const CoachingVideosPage = dynamic(() => import('@/views/CoachingVideosPage'));
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
+const BASE_URL = getPublicSiteUrl();
 
 const title = 'Tennis Coaching Videos & Youth Tennis Drills | TOF Sports';
 const description =

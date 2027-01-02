@@ -1,8 +1,9 @@
 import PrivacyPage from '@/views/PrivacyPage';
 import { ot } from '@/i18n/content/overTof';
 import { PRIVACY } from '@/i18n/content/privacy';
+import { getPublicSiteUrl } from '@/lib/siteUrl';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
+const SITE_URL = getPublicSiteUrl();
 
 export function generateMetadata() {
   const title = `${ot('en', PRIVACY.heroTitle)} - TOF Sports`;

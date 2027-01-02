@@ -1,12 +1,13 @@
 import dynamic from 'next/dynamic';
 import MaintenancePage from '@/views/MaintenancePage';
 import { MAINTENANCE_MODE } from '@/config/site';
+import { getPublicSiteUrl } from '@/lib/siteUrl';
 
 const HomePage = MAINTENANCE_MODE
   ? null
   : dynamic(() => import('@/views/HomePage'));
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
+const BASE_URL = getPublicSiteUrl();
 
 export const metadata = MAINTENANCE_MODE
   ? {

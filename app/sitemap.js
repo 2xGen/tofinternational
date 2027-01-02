@@ -1,4 +1,6 @@
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://tofsports.com';
+import { getPublicSiteUrl } from '@/lib/siteUrl';
+
+const BASE_URL = getPublicSiteUrl();
 
 export default function sitemap() {
   const lastModified = new Date('2026-12-08');
